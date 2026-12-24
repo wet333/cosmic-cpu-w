@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=CPU-W
+GenericName=Hardware information
+GenericName[es]=Información del hardware
+Comment=See your CPU, memory, motherboard, graphics card and sensors
+Comment[es]=Mira tu CPU, memoria, placa madre, placa de video y sensores
+Exec=cpu-w
+Icon=io.github.wet333.CpuW
+Terminal=false
+Categories=System;Monitor;
+Keywords=cpu;gpu;ram;memory;motherboard;temperature;sensors;hardware;
+Keywords[es]=cpu;gpu;ram;memoria;placa;temperatura;sensores;hardware;
+StartupNotify=true
+StartupWMClass=io.github.wet333.CpuW

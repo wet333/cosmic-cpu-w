@@ -1,0 +1,17 @@
+Source: cpu-w
+Section: utils
+Priority: optional
+Maintainer: Agustin Wet <wet.4gustin@gmail.com>
+Standards-Version: 4.6.2
+
+Package: cpu-w
+Architecture: amd64
+# shlibs:Depends solo ve lo que el programa enlaza. Vulkan, EGL y Wayland se abren al correr. pci.ids son
+# los nombres de las placas de video y del chipset.
+Depends: ${shlibs:Depends}, libvulkan1, libegl1, libwayland-client0, pci.ids
+Description: See what is inside your computer
+ CPU-W shows the processor, the memory modules, the motherboard and the
+ graphics card of your computer, and how they are doing: usage, clocks,
+ temperatures, power, with their minimum, maximum and average.
+ .
+ It is made for the COSMIC desktop and does not need administrator permission.

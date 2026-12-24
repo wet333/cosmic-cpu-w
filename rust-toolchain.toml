@@ -1,0 +1,5 @@
+[toolchain]
+# Igual que cosmic-settings epoch-1.12.0.
+channel = "1.95.0"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

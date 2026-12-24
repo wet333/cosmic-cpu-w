@@ -1,0 +1,19 @@
+#
+#	Fragment of the list of PCI IDs, version 2024.03.31: only the devices of this fixture.
+#	Copyright Martin Mares and Albert Pool, https://pci-ids.ucw.cz/
+#	GNU General Public License (version 2 or higher) or 3-clause BSD License.
+#
+
+1022  Advanced Micro Devices, Inc. [AMD]
+	15e3  Family 17h/19h HD Audio Controller
+	1630  Renoir/Cezanne Root Complex
+	1633  Renoir PCIe GPP Bridge
+	1634  Renoir/Cezanne PCIe GPP Bridge
+	1635  Renoir Internal PCIe GPP Bridge to Bus
+	166d  Cezanne Data Fabric; Function 3
+	57ad  Matisse Switch Upstream
+1043  ASUSTeK Computer Inc.
+10de  NVIDIA Corporation
+	1aef  GA102 High Definition Audio Controller
+	2204  GA102 [GeForce RTX 3090]
+1462  Micro-Star International Co., Ltd. [MSI]

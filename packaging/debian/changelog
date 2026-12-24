@@ -1,0 +1,6 @@
+cpu-w (0.1.0-1) noble; urgency=medium
+
+  * First version: summary, CPU, motherboard, memory, graphics card and
+    sensors, in English and Spanish.
+
+ -- Agustin Wet <wet.4gustin@gmail.com>  Thu, 24 Dec 2026 12:00:00 -0300

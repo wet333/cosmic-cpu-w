@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lo valida `just lint`. Falta agregar <url> y <screenshots> cuando el repositorio sea público. -->
+<component type="desktop-application">
+  <id>io.github.wet333.CpuW</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+
+  <name>CPU-W</name>
+  <summary>See what is inside your computer and how it is doing</summary>
+  <summary xml:lang="es">Mira qué hay dentro de tu equipo y cómo está trabajando</summary>
+
+  <developer id="io.github.wet333">
+    <name>Agustin Wet</name>
+  </developer>
+
+  <description>
+    <p>
+      CPU-W shows the parts of your computer and what each one is doing right now. It is made for
+      the COSMIC desktop and does not need administrator permission.
+    </p>
+    <p xml:lang="es">
+      CPU-W muestra las partes de tu equipo y qué está haciendo cada una en este momento. Está hecha
+      para el escritorio COSMIC y no necesita permiso de administrador.
+    </p>
+    <ul>
+      <li>Processor: model, code name, caches, instructions, and the clock and usage of each core</li>
+      <li xml:lang="es">Procesador: modelo, nombre en clave, cachés, instrucciones, y la frecuencia y el uso de cada núcleo</li>
+      <li>Memory: what each module is and which speeds and XMP or EXPO profiles it supports</li>
+      <li xml:lang="es">Memoria: qué es cada módulo y qué velocidades y perfiles XMP o EXPO admite</li>
+      <li>Motherboard and graphics card: BIOS, chipset, PCI Express connection and Resizable BAR</li>
+      <li xml:lang="es">Placa madre y placa de video: BIOS, chipset, conexión PCI Express y Resizable BAR</li>
+      <li>Sensors with their minimum, maximum and average</li>
+      <li xml:lang="es">Sensores con su mínimo, su máximo y su promedio</li>
+      <li>A list of things worth checking, such as memory that runs below its rated speed</li>
+      <li xml:lang="es">Una lista de cosas para revisar, como una memoria que funciona por debajo de su velocidad</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.wet333.CpuW.desktop</launchable>
+
+  <provides>
+    <binary>cpu-w</binary>
+    <!-- Con esto aparece en «Hecho para COSMIC», en la tienda de COSMIC. -->
+    <id>com.system76.CosmicApplication</id>
+  </provides>
+
+  <content_rating type="oars-1.1"/>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+
+  <!-- Cada versión nueva agrega su <release> arriba de la anterior. -->
+  <releases>
+    <release version="0.1.0" date="2026-12-24" type="development">
+      <description>
+        <p>The first version: summary, CPU, motherboard, memory, graphics card and sensors.</p>
+        <p xml:lang="es">La primera versión: resumen, CPU, placa madre, memoria, placa de video y sensores.</p>
+      </description>
+    </release>
+  </releases>
+</component>

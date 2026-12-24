@@ -1,0 +1,6 @@
+# Los textos están en i18n/<idioma>/cpuw.ftl. El inglés es la base: lo que falte en otro idioma sale en inglés.
+fallback_language = "en"
+
+[fluent]
+assets_dir = "i18n"
+domain = "cpuw"

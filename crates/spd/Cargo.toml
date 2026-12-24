@@ -1,0 +1,15 @@
+[package]
+name = "cpuw-spd"
+description = "Decodes the SPD chip of memory modules (DDR4 and DDR5)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+jep106.workspace = true

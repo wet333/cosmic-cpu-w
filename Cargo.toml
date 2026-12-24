@@ -1,0 +1,59 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "GPL-3.0-only"
+authors = ["Agustin Wet"]
+# No va a crates.io: depende de libcosmic por git, que crates.io no acepta.
+publish = false
+
+[workspace.dependencies]
+# Crates internos. Quién usa a quién está en docs/ARCHITECTURE.md.
+cpuw-sysfs = { path = "crates/sysfs" }
+cpuw-pci = { path = "crates/pci" }
+cpuw-hwmon = { path = "crates/hwmon" }
+cpuw-cpu = { path = "crates/cpu" }
+cpuw-spd = { path = "crates/spd" }
+cpuw-memory = { path = "crates/memory" }
+cpuw-board = { path = "crates/board" }
+cpuw-gpu = { path = "crates/gpu" }
+cpuw-sensors = { path = "crates/sensors" }
+
+# libcosmic fijado al mismo commit que usa cosmic-settings 1.12.0, el de Pop!_OS 24.04.
+libcosmic = { git = "https://github.com/pop-os/libcosmic", rev = "be7937d5c2495d002311709d0e68c3f8f845265a" }
+
+# La biblioteca de NVIDIA (NVML) se abre al correr la app: sin el driver, solo faltan esos datos.
+nvml-wrapper = "0.13"
+libloading = "0.8"
+# Los nombres de los fabricantes de memoria, según su código JEDEC.
+jep106 = { version = "0.3", default-features = false }
+
+i18n-embed = { version = "0.16", features = ["fluent-system", "desktop-requester"] }
+i18n-embed-fl = "0.10"
+rust-embed = "8"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["rt", "sync"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["std", "fmt", "ansi", "registry", "tracing-log"] }
+
+[workspace.lints.rust]
+# El único lugar con `unsafe` es crates/gpu/src/nvapi.rs, y lo dice.
+unsafe_code = "deny"
+
+[profile.dev]
+debug = "line-tables-only"
+
+# El del .deb: el más optimizado y el más lento de compilar.
+[profile.release]
+lto = "thin"
+strip = true
+
+# El de `just install`: optimizado, pero sin LTO e incremental. Tarda segundos en cada cambio.
+[profile.local]
+inherits = "release"
+lto = false
+incremental = true

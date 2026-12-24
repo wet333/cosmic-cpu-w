@@ -1,0 +1,15 @@
+[package]
+name = "cpuw-hwmon"
+description = "Temperatures, fans, voltages and power exposed by the kernel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cpuw-sysfs.workspace = true

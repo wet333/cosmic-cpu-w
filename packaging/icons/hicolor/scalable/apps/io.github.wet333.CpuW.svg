@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- El ícono de CPU-W: un procesador visto desde arriba, con una «W» que también es una medición. -->
+  <defs>
+    <linearGradient id="chip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b4a63"/>
+      <stop offset="1" stop-color="#1c2434"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#63d0df"/>
+      <stop offset="1" stop-color="#7ee8a8"/>
+    </linearGradient>
+  </defs>
+  <!-- Las patas, cuatro por lado. -->
+  <g stroke="#c9a24a" stroke-width="6" stroke-linecap="round">
+    <path d="M37 9V24M55 9V24M73 9V24M91 9V24"/>
+    <path d="M37 104V119M55 104V119M73 104V119M91 104V119"/>
+    <path d="M9 37H24M9 55H24M9 73H24M9 91H24"/>
+    <path d="M104 37H119M104 55H119M104 73H119M104 91H119"/>
+  </g>
+  <rect x="18" y="18" width="92" height="92" rx="14" fill="url(#chip)"/>
+  <rect x="19.5" y="19.5" width="89" height="89" rx="12.5" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3"/>
+  <!-- La marca de la esquina que tienen los procesadores para saber de qué lado van. -->
+  <path d="M30 30H40L30 40Z" fill="#c9a24a"/>
+  <path d="M33 50L47 85L64 53L81 85L95 44" fill="none" stroke="url(#pulse)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

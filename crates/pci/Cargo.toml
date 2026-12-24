@@ -1,0 +1,15 @@
+[package]
+name = "cpuw-pci"
+description = "PCI devices, their links and their names"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cpuw-sysfs.workspace = true

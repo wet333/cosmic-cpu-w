@@ -1,0 +1,5 @@
+kernel/drivers/hwmon/hwmon-vid.ko.zst:
+kernel/drivers/hwmon/drivetemp.ko.zst:
+kernel/drivers/hwmon/k10temp.ko.zst:
+kernel/drivers/hwmon/nct6775-core.ko.zst:
+kernel/drivers/hwmon/nct6775.ko.zst: kernel/drivers/hwmon/nct6775-core.ko.zst kernel/drivers/hwmon/hwmon-vid.ko.zst
