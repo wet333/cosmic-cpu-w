@@ -1,0 +1,70 @@
+# Arma el .deb y lo sube a la sección Releases.
+#   - Con cada tag de versión (v0.3.0), que lo pone `tools/version.sh --publicar`.
+#   - A mano (Actions > Release > Run workflow): una prueba. El .deb queda en la página de la corrida y no se
+#     publica nada.
+# Un push común no hace nada.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Con bash puesto así, un paso corta si falla cualquier parte (también antes de un |).
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release:
+    name: ${{ github.event_name == 'push' && github.ref_name || 'Prueba' }}
+    # La base de Pop!_OS 24.04: el paquete tiene que armarse con las mismas bibliotecas.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: El tag es el de la versión
+        if: github.event_name == 'push'
+        run: |
+          version=$(bash tools/version.sh)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::El tag es $GITHUB_REF_NAME pero CPU-W está en la $version: usá tools/version.sh --publicar"
+            exit 1
+          fi
+
+      - name: Dependencias
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends just libxkbcommon-dev
+
+      - name: Armar el paquete
+        run: just deb
+
+      # Uno sin nada instalado: comprueba que el paquete se instala y que el programa arranca. No abre la ventana.
+      - name: Probarlo en un Ubuntu limpio
+        run: |
+          docker run --rm -v "$PWD/target/debian:/deb:ro" ubuntu:24.04 bash -euc '
+            apt-get update -qq
+            DEBIAN_FRONTEND=noninteractive apt-get install -y -qq /deb/cpu-w_*.deb >/dev/null
+            cpu-w --version
+            cpu-w --report >/dev/null
+          '
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: paquete
+          path: target/debian/cpu-w_*.deb
+          if-no-files-found: error
+
+      - name: Subir a Releases
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash tools/version.sh --notas > notas.md
+          gh release create "$GITHUB_REF_NAME" target/debian/cpu-w_*.deb --verify-tag \
+            --title "CPU-W ${GITHUB_REF_NAME#v}" --notes-file notas.md

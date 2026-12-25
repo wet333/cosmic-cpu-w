@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Arma el .deb en target/debian/. Lo llama `just deb`.
 #
-# Usa solo las herramientas de Debian (paquete dpkg-dev, que viene con build-essential). Los datos del
+# Usa solo las herramientas de Debian (paquete dpkg-dev, que viene con build-essential) y python3. Los datos del
 # paquete están en packaging/debian/: control, changelog (de ahí sale la versión) y copyright.
 set -euo pipefail
 # Los permisos dentro del paquete no tienen que depender de quién lo arma.
@@ -26,6 +26,7 @@ export RUSTFLAGS="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=cargo"
 just PROFILE=release PREFIX=/usr DESTDIR="$root" install
 install -m644 packaging/debian/copyright "$docs/copyright"
 gzip -9nc packaging/debian/changelog >"$docs/changelog.Debian.gz"
+python3 packaging/third-party-notices.py | gzip -9n >"$docs/THIRD-PARTY-NOTICES.gz"
 
 # Estas dos herramientas buscan la carpeta debian/ donde están paradas.
 cd packaging

@@ -154,6 +154,25 @@ la RAM también: están adentro de los archivos `eeprom`.
 
 Lo que no sale de un archivo (NVML y lo que se le pregunta al procesador) solo se usa cuando la raíz es `/`.
 
+## Publicar una versión
+
+```bash
+tools/version.sh minor        # o patch, major, o el número: 0.3.0
+git commit -am "Release 0.3.0"
+tools/version.sh --publicar
+```
+
+El primer comando cambia el número en todos lados y escribe las notas en `packaging/debian/changelog`, con los
+títulos de los commits. Antes del commit conviene leerlas y dejarlas como se quieren mostrar. El último corre las
+revisiones, pregunta y manda el tag; con eso `.github/workflows/release.yml` arma el `.deb`, prueba que se instale en
+un sistema limpio y lo sube a Releases.
+
+Si la versión actual todavía no se publicó, alcanza con el último comando.
+
+Para probar ese armado sin publicar nada: en GitHub, Actions > Release > Run workflow. Si falla el de un tag por algo
+pasajero, se repite desde esa misma página. Si hay que corregir algo, se hace el commit, se borra el tag con
+`git push origin --delete v0.3.0` y se publica de nuevo.
+
 ## Decisiones, y por qué
 
 - **Sin permisos de administrador.** Una ventana no debería correr como root. Por eso faltan tres datos: el

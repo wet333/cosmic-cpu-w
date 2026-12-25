@@ -3,7 +3,11 @@ Upstream-Name: cpu-w
 Source: https://github.com/wet333/cosmic-cpu-w
 Comment: The program is statically linked with many Rust crates, each under its
  own free license, and embeds the Open Sans and Noto Sans Mono fonts that
- libcosmic ships (SIL Open Font License 1.1).
+ libcosmic ships, and the Cantarell font that sctk-adwaita ships (all under the
+ SIL Open Font License 1.1). Their notices are in THIRD-PARTY-NOTICES.gz, next
+ to this file, except for the one of Cantarell, which is only in the font:
+ Copyright (c) 2009-2011, Understanding Limited, and
+ Copyright (c) 2010-2011, Jakub Steiner.
 
 Files: *
 Copyright: 2026 Agustin Wet

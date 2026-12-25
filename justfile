@@ -33,7 +33,7 @@ test:
 # Formato y clippy, sin ninguna advertencia, y los archivos del paquete.
 lint:
     cargo fmt --all -- --check
-    cargo clippy --workspace --all-targets -- -D warnings
+    cargo clippy --workspace --all-targets --locked -- -D warnings
     desktop-file-validate packaging/{{app_id}}.desktop
     appstreamcli validate --no-net packaging/{{app_id}}.metainfo.xml
 
@@ -57,6 +57,10 @@ uninstall:
     rm -f "{{DESTDIR}}{{share_dir}}/{{icon}}"
     rm -f "{{DESTDIR}}{{share_dir}}/metainfo/{{app_id}}.metainfo.xml"
     rm -f "{{DESTDIR}}{{apps_dir}}/{{app_id}}.desktop"
+
+# Muestra, avanza o publica la versión: `just version`, `just version minor`, `just version --publicar`.
+version *args:
+    @tools/version.sh {{args}}
 
 # Se instala con `sudo apt install --reinstall ./target/debian/cpu-w_*.deb`.
 # Arma el paquete .deb en target/debian/.

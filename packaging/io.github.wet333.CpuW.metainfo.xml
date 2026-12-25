@@ -80,9 +80,9 @@
     <control>keyboard</control>
   </supports>
 
-  <!-- Cada versión nueva agrega su <release> arriba de la anterior. -->
+  <!-- `tools/version.sh` agrega el <release> de cada versión nueva. El texto es opcional. -->
   <releases>
-    <release version="0.2.0" date="2026-12-24" type="development">
+    <release version="0.2.0" date="2026-12-24">
       <description>
         <p>A temperature map of the computer, drawings of each part and charts of the last minute. The pages look like engineering drawings in the colors of the theme, and they are now tabs in the title bar. In a wide window each page has several columns. The text is readable in windows with the glass effect. New icon.</p>
         <p xml:lang="es">Un mapa de temperaturas del equipo, dibujos de cada parte y gráficos del último minuto. Las páginas parecen planos de ingeniería con los colores del tema, y ahora son pestañas en la barra de título. En una ventana ancha, cada página tiene varias columnas. El texto se lee en las ventanas con efecto de vidrio. Ícono nuevo.</p>
