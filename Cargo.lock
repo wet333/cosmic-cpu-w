@@ -1073,7 +1073,7 @@ dependencies = [
 
 [[package]]
 name = "cpu-w"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "cpuw-board",
  "cpuw-cpu",
@@ -1103,7 +1103,7 @@ dependencies = [
 
 [[package]]
 name = "cpuw-board"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "cpuw-pci",
  "cpuw-sysfs",
@@ -1111,14 +1111,14 @@ dependencies = [
 
 [[package]]
 name = "cpuw-cpu"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "cpuw-sysfs",
 ]
 
 [[package]]
 name = "cpuw-gpu"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "cpuw-pci",
  "cpuw-sysfs",
@@ -1129,14 +1129,14 @@ dependencies = [
 
 [[package]]
 name = "cpuw-hwmon"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "cpuw-sysfs",
 ]
 
 [[package]]
 name = "cpuw-memory"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "cpuw-spd",
  "cpuw-sysfs",
@@ -1144,25 +1144,25 @@ dependencies = [
 
 [[package]]
 name = "cpuw-pci"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "cpuw-sysfs",
 ]
 
 [[package]]
 name = "cpuw-sensors"
-version = "0.1.0"
+version = "0.2.0"
 
 [[package]]
 name = "cpuw-spd"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "jep106",
 ]
 
 [[package]]
 name = "cpuw-sysfs"
-version = "0.1.0"
+version = "0.2.0"
 
 [[package]]
 name = "crc32fast"

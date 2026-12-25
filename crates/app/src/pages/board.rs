@@ -1,15 +1,15 @@
 //! «Placa madre»: la placa, su BIOS y el puerto de la placa de video.
 
-use crate::app::Message;
+mod view;
+
 use crate::fl;
 use crate::format;
 use crate::machine::Machine;
 use crate::sheet::Section;
-use crate::ui;
-use cosmic::widget::column;
-use cosmic::{Element, theme};
 use cpuw_board::{Bios, Board};
 use cpuw_gpu::Gpu;
+
+pub use view::view;
 
 pub fn sections(machine: &Machine) -> Vec<Section> {
     let hardware = &machine.hardware;
@@ -20,6 +20,13 @@ pub fn sections(machine: &Machine) -> Vec<Section> {
         .filter_map(|gpu| graphics_port(machine, gpu));
     sections.extend(ports.next());
     sections
+}
+
+/// `ASUS TUF GAMING X570-PLUS`
+pub fn board_text(board: &Board) -> Option<String> {
+    let parts = [&board.maker, &board.model].into_iter();
+    let parts: Vec<&str> = parts.filter_map(|text| text.as_deref()).collect();
+    (!parts.is_empty()).then(|| parts.join(" "))
 }
 
 fn identity(board: &Board) -> Section {
@@ -39,7 +46,7 @@ fn bios(bios: &Bios) -> Section {
         .or_unknown(fl!("bios-date"), bios.date.map(format::date))
 }
 
-/// `None` si la placa de video está dentro del procesador: no usa ningún puerto.
+/// `None` si la placa de video no usa ningún puerto, o si todavía no se sabe cómo es.
 fn graphics_port(machine: &Machine, gpu: &Gpu) -> Option<Section> {
     let port = gpu.system_link?;
     let now = machine.gpu_sample(&gpu.address).and_then(|gpu| gpu.link);
@@ -50,10 +57,4 @@ fn graphics_port(machine: &Machine, gpu: &Gpu) -> Option<Section> {
             .maybe(fl!("link-now"), now.map(format::link))
             .note(fl!("link-note")),
     )
-}
-
-pub fn view(machine: &Machine) -> Element<'_, Message> {
-    column(sections(machine).into_iter().map(ui::section))
-        .spacing(theme::spacing().space_m)
-        .into()
 }

@@ -55,6 +55,8 @@ fn read_one(dir: &Path, key: String, kind: Kind, divisor: f64) -> Sensor {
     let read = |attribute: &str| Some(cpuw_sysfs::number::<f64>(path(attribute))? / divisor);
     let is_believable =
         |value: &f64| kind != Kind::Temperature || BELIEVABLE_TEMPERATURE.contains(value);
+    // «max» no sirve: es la temperatura a la que el chip avisa, y en los módulos DDR5 viene en 55 °C.
+    let limit = || read("crit").filter(is_believable);
 
     Sensor {
         label: cpuw_sysfs::text(path("label")),
@@ -62,6 +64,7 @@ fn read_one(dir: &Path, key: String, kind: Kind, divisor: f64) -> Sensor {
         value: read("input")
             .or_else(|| read("average"))
             .filter(is_believable),
+        limit: (kind == Kind::Temperature).then(limit).flatten(),
         key,
     }
 }
@@ -141,6 +144,25 @@ mod tests {
         let sensors = read_all(root.path());
         assert_eq!(sensors[0].value, None);
         assert_eq!(sensors[1].value, Some(40.0));
+    }
+
+    #[test]
+    fn the_critical_temperature_is_the_limit() {
+        let root = TestRoot::new("limits");
+        root.write("temp1_input", "40000");
+        root.write("temp1_max", "55000");
+        root.write("temp1_crit", "85000");
+        root.write("temp2_input", "40000");
+        root.write("temp2_max", "70000");
+        // Un número de relleno: no es el límite de nada.
+        root.write("temp3_input", "40000");
+        root.write("temp3_crit", "65261000");
+        root.write("fan1_input", "900");
+        root.write("fan1_max", "3000");
+
+        let sensors = read_all(root.path());
+        let limits: Vec<Option<f64>> = sensors.iter().map(|sensor| sensor.limit).collect();
+        assert_eq!(limits, [Some(85.0), None, None, None]);
     }
 
     #[test]

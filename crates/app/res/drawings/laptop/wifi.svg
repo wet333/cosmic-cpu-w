@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 69 35">
+<g stroke-linejoin="round">
+<!-- Eje -->
+<path d="M49.1 24.7L66.4 31" fill="none" stroke="#6b6b6b" stroke-width="0.9" stroke-dasharray="10 3 2 3"/>
+<!-- Placa -->
+<path d="M20 2.6L57.6 16.2L40.6 28.9L3 15.2Z" fill="#db0000"/>
+<path d="M3 18.4L40.6 32.1L40.6 28.9L3 15.2Z" fill="#9e0000"/>
+<path d="M57.6 19.4L40.6 32.1L40.6 28.9L57.6 16.2Z" fill="#700000"/>
+<path d="M20 2.6L57.6 16.2L57.6 19.4L40.6 32.1L3 18.4L3 15.2Z" fill="none" stroke="#f2f2f2" stroke-width="1.7" stroke-dasharray="5 3"/>
+<path d="M40.6 28.9L3 15.2M40.6 28.9L57.6 16.2M40.6 28.9L40.6 32.1" fill="none" stroke="#f2f2f2" stroke-width="0.9"/>
+<!-- Blindaje, contactos y antenas -->
+<path d="M25.5 6.9L47.9 15.1L35.1 24.6L12.7 16.4Z" fill="#660000" stroke="#f2f2f2" stroke-width="0.9"/>
+<path d="M49.4 15.6L54.5 17.5M47.3 17.2L52.3 19M45.1 18.8L50.2 20.6M43 20.4L48.1 22.2M40.9 21.9L45.9 23.8M38.7 23.5L43.8 25.4M36.6 25.1L41.7 27" fill="none" stroke="#f2f2f2" stroke-width="0.9"/>
+<path d="M22.2 7.3C21.5 7.7 20.3 7.9 19.4 7.5C18.5 7.2 18.3 6.6 18.9 6.1C19.6 5.6 20.8 5.5 21.7 5.8C22.6 6.2 22.8 6.8 22.2 7.3Z" fill="#000000" stroke="#f2f2f2" stroke-width="0.9"/>
+<path d="M17.9 10.4C17.3 10.9 16 11 15.1 10.7C14.3 10.4 14 9.7 14.7 9.3C15.3 8.8 16.5 8.7 17.4 9C18.3 9.3 18.5 10 17.9 10.4Z" fill="#000000" stroke="#f2f2f2" stroke-width="0.9"/>
+<!-- Ondas de radio -->
+<path d="M29.5 19.2L30.1 18.9L30.9 18.7L31.7 18.6L32.6 18.5L33.4 18.5L34.3 18.6L35.1 18.7L35.8 18.9L36.5 19.2" fill="none" stroke="#f2f2f2" stroke-width="1.3"/>
+<path d="M26.4 17.6L27.7 17.1L29.1 16.7L30.6 16.4L32.2 16.2L33.8 16.2L35.4 16.4L36.9 16.7L38.3 17.1L39.6 17.6" fill="none" stroke="#f2f2f2" stroke-width="1.3"/>
+<path d="M23.3 16L25.2 15.2L27.2 14.6L29.5 14.2L31.8 14L34.2 14L36.5 14.2L38.8 14.6L40.8 15.2L42.6 16" fill="none" stroke="#f2f2f2" stroke-width="1.3"/>
+<path d="M34.6 21.6C34 22.1 32.8 22.2 31.9 21.9C31 21.6 30.7 20.9 31.4 20.5C32 20 33.2 19.9 34.1 20.2C35 20.5 35.2 21.2 34.6 21.6Z" fill="#f2f2f2"/>
+</g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72">
+<!-- Un módulo de RAM en su ranura, de frente. Se ve a 170 px de ancho: 1.9 es un píxel -->
+<!-- Módulo -->
+<path d="M33.4 60.2V3.3H286.6V60.2Z" fill="#141414" stroke="#f2f2f2" stroke-width="2.8"/>
+<!-- Chips -->
+<path d="M46.1 12.2h18.8v24.5h-18.8zM74.4 12.2h18.8v24.5h-18.8zM102.6 12.2h18.8v24.5h-18.8zM130.8 12.2h18.8v24.5h-18.8zM170.4 12.2h18.8v24.5h-18.8zM198.6 12.2h18.8v24.5h-18.8zM226.8 12.2h18.8v24.5h-18.8zM255.1 12.2h18.8v24.5h-18.8z" fill="#333333" stroke="#b8b8b8" stroke-width="1.9"/>
+<!-- Contactos -->
+<path d="M41.4 51.8H161.9M180.7 51.8H278.6" fill="none" stroke="#b8b8b8" stroke-width="5.6" stroke-dasharray="1.9 3.8 1.9 3.7"/>
+<!-- Muesca -->
+<path d="M166.6 60.2V46.1H176V60.2" fill="#000000" stroke="#b8b8b8" stroke-width="1.9"/>
+<!-- Trabas -->
+<path d="M19.8 61.2L19.8 27.3L16 21.6L27.3 21.6L27.3 27.3L34.8 27.3L34.8 32.9L27.3 32.9L27.3 61.2ZM300.2 61.2L300.2 27.3L304 21.6L292.7 21.6L292.7 27.3L285.2 27.3L285.2 32.9L292.7 32.9L292.7 61.2Z" fill="#333333" stroke="#b8b8b8" stroke-width="1.9" stroke-linejoin="round"/>
+<!-- Ranura -->
+<path d="M10.4 57.4H309.6V70.6H10.4Z" fill="#141414" stroke="#b8b8b8" stroke-width="1.9"/>
+<path d="M32 64H288" fill="none" stroke="#6b6b6b" stroke-width="1.9"/>
+</svg>

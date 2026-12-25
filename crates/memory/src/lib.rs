@@ -97,6 +97,13 @@ pub fn read(root: &Path) -> Memory {
     dmi::read(root)
 }
 
+impl Slot {
+    /// El canal al que pertenece, si su nombre lo dice: `A`.
+    pub fn channel(&self) -> Option<String> {
+        channels::channel_of(&self.name)
+    }
+}
+
 impl Memory {
     /// Completa cada módulo con su SPD. Tarda: no llamarla desde la ventana.
     ///

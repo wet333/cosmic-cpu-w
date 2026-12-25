@@ -27,6 +27,13 @@ pub struct Chip {
     pub sensors: Vec<Sensor>,
 }
 
+impl Chip {
+    /// El dispositivo en el que está: `nvme0`, `0000:00:18.3`. Los chips virtuales no tienen.
+    pub fn device(&self) -> Option<&str> {
+        self.id.strip_prefix(&self.name)?.strip_prefix('-')
+    }
+}
+
 /// Un sensor de un chip, con su lectura.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Sensor {
@@ -38,6 +45,8 @@ pub struct Sensor {
     /// En °C, rpm, V, W o A, según [`Sensor::kind`]. `None` si esta vez no se pudo leer, o si es una
     /// temperatura imposible: una entrada sin nada conectado.
     pub value: Option<f64>,
+    /// Hasta dónde puede llegar una temperatura, en °C, según el fabricante. Muchos no lo dicen.
+    pub limit: Option<f64>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -100,14 +109,15 @@ fn chip_id(name: &str, dir: &Path) -> String {
 /// La temperatura del procesador, entre todo lo que se leyó.
 ///
 /// Se elige por el nombre del driver y del sensor. «La primera que aparezca» no sirve: en algunos
-/// equipos es la de la placa Wi-Fi.
+/// equipos es la de la placa Wi-Fi. Con dos procesadores, es la del más caliente.
 pub fn cpu_temperature(chips: &[Chip]) -> Option<&Sensor> {
-    cpu::find(chips).map(|(_, sensor)| sensor)
+    let sensors = cpu::find(chips).into_iter().map(|(_, sensor)| sensor);
+    sensors.reduce(|a, b| if b.value > a.value { b } else { a })
 }
 
-/// El chip de sensores del procesador, el mismo del que sale [`cpu_temperature`].
+/// El chip de sensores del procesador. Con dos procesadores, el del primero.
 pub fn cpu_chip(chips: &[Chip]) -> Option<&Chip> {
-    cpu::find(chips).map(|(chip, _)| chip)
+    cpu::find(chips).first().map(|(chip, _)| *chip)
 }
 
 #[cfg(test)]
@@ -132,6 +142,7 @@ mod tests {
         let chips = read(root.path(), &[]);
         let ids: Vec<&str> = chips.iter().map(|chip| chip.id.as_str()).collect();
         assert_eq!(ids, ["nvme-nvme0", "nvme-nvme1"]);
+        assert_eq!(chips[1].device(), Some("nvme1"));
 
         let chips = read(root.path(), &["nvme0".to_string()]);
         assert_eq!(chips.len(), 1);

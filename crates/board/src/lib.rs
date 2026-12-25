@@ -27,6 +27,8 @@ pub struct Board {
     /// El puente entre el procesador y el resto: `Renoir/Cezanne Root Complex`.
     pub host_bridge: Option<String>,
     pub bios: Bios,
+    /// Es una notebook, una tablet o algo parecido.
+    pub is_portable: bool,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -65,6 +67,7 @@ pub fn read(root: &Path) -> Board {
         chipset_device: chipset_device.map(str::to_string),
         host_bridge: host_bridge(&devices, &names),
         bios: dmi::bios(root),
+        is_portable: dmi::is_portable(root),
     }
 }
 

@@ -2,12 +2,14 @@
 
 use crate::app::{App, Message, Panel};
 use crate::fl;
-use crate::pages::Page;
+use crate::pages::{Page, Scroll};
+use crate::ui::Paint;
 use cosmic::iced::keyboard::key::Named;
 use cosmic::iced::keyboard::{self, Key};
+use cosmic::theme::menu_bar::{Appearance, MenuBarStyle, StyleSheet};
 use cosmic::widget::menu::key_bind::{KeyBind, Modifier};
 use cosmic::widget::menu::{self, ItemWidth};
-use cosmic::{Element, widget};
+use cosmic::{Element, Theme, theme, widget};
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
@@ -64,18 +66,25 @@ static SHORTCUTS: LazyLock<HashMap<KeyBind, Action>> = LazyLock::new(|| {
     shortcuts
 });
 
-/// Lo que hace una tecla, si es un atajo.
+/// Lo que hace una tecla: mover la página o un atajo.
 pub fn on_key(event: keyboard::Event) -> Option<Message> {
     let keyboard::Event::KeyPressed {
         key,
         modifiers,
         physical_key,
-        repeat: false,
+        repeat,
         ..
     } = event
     else {
         return None;
     };
+    // Con la tecla apretada la página se sigue moviendo. Los atajos se hacen una sola vez.
+    if let Some(scroll) = Scroll::from_key(&key).filter(|_| modifiers.is_empty()) {
+        return Some(Message::Scroll(scroll));
+    }
+    if repeat {
+        return None;
+    }
     // Con la tecla física, los atajos andan también en un teclado que no es latino.
     SHORTCUTS
         .iter()
@@ -100,15 +109,29 @@ impl App {
             menu::Item::Button(fl!("menu-preferences"), None, Action::Preferences),
             menu::Item::Button(fl!("menu-about"), None, Action::About),
         ];
-        let root = Element::from(menu::root(fl!("menu-file")));
+        // Como `menu::root`, pero con tinta: el color de acento sobre vidrio puede no leerse.
+        let name = widget::text(fl!("menu-file")).class(theme::Text::Color(Paint::now().ink));
+        let root = widget::button::custom(name)
+            .padding([4, 12])
+            .class(theme::Button::MenuRoot);
         let file = menu::Tree::with_children(
-            widget::RcElementWrapper::new(root),
+            widget::RcElementWrapper::new(root.into()),
             menu::items(&SHORTCUTS, items),
         );
         menu::bar(vec![file])
             .item_width(ItemWidth::Uniform(320))
             .on_surface_action(Message::Surface)
             .window_id_maybe(self.core.main_window_id())
+            .style(square as fn(&Theme) -> Appearance)
             .into()
+    }
+}
+
+/// El fondo de la ventana (`glass.rs`) llena todo el rectángulo del menú: con puntas redondeadas se vería
+/// por afuera.
+fn square(theme: &Theme) -> Appearance {
+    Appearance {
+        menu_border_radius: [0.0; 4],
+        ..theme.appearance(&MenuBarStyle::Default, false)
     }
 }

@@ -12,15 +12,30 @@ version = Version
 architecture = Architecture
 size = Size
 usage = Usage
+clock = Clock
 now = Right now
 temperature = Temperature
-max-temperature = Maximum temperature
+temperatures = Temperatures
+limit = Limit
+below-limit = { $difference } below its limit
+at-limit = It reached its limit of { $limit }
+range = Min. { $min } · average { $average } · max. { $max }
+no-data = No data
+measuring-for = Measuring for
+not-to-scale = Not to scale
+last-seconds = Last { $seconds } seconds
+last-minutes = { $minutes ->
+    [one] Last minute
+   *[other] Last { $minutes } minutes
+}
+max-temperature = Temperature limit
 power = Power
 needs-root = Linux reserves this for the administrator
 amount-of = { $used } of { $total }
-with-max = { $now } (max. { $max })
+with-max = { $now } (limit { $max })
 date = { $year }-{ $month }-{ $day }
 copy = Copy
+copy-all = Copy all of this
 copied = Copied
 
 ## Window
@@ -65,14 +80,49 @@ theme-light = Light
 
 ## Summary
 
+verdict-fine = Nothing is close to its limit
+verdict-unknown-limit = There is no published limit for that temperature.
+verdict-near-limit = { $part } is close to its limit
+verdict-at-limit = { $part } reached its limit
+verdict-near-limit-detail = It is at { $temperature }{ $spot ->
+    [hotspot] {" "}at its hotspot
+    [memory] {" "}in its memory
+   *[main] {""}
+}, and its manufacturer allows up to { $limit }.
+verdict-hottest = Hottest: { $part }, { $temperature }{ $spot ->
+    [hotspot] {" "}at its hotspot
+    [memory] {" "}in its memory
+   *[main] {""}
+}
+verdict-no-readings = None of these parts reports its temperature
+
+map-title = Exploded view
+map-note = Not to scale. Dashed: not measured.
+map-parts = Parts
+map-hint = Point at a part to see how hot it has been.
+map-limit = limit { $limit }
+
+part-ssd = SSD
+part-disk = Disk
+part-disks = Disks
+part-wifi = Wi-Fi card
+part-memory = RAM
+part-board = Motherboard and fans
+part-near-limit = Close to its limit ({ $limit })
+part-hotspot = Hotspot { $temperature }
+part-memory-spot = Memory { $temperature }
+part-no-sensor = It does not report its temperature
+part-no-driver = Its driver is not loaded: see how to load it
+part-asleep = Asleep to save power
+part-not-now = Measured when you open “Sensors”
+
 this-computer = This computer
 system = Operating system
 kernel = Kernel
 
 advice-title = Worth checking
-advice-none = Nothing to check for now.
 advice-profile-off = The memory is not using its { $profile } profile
-advice-profile-off-detail = It runs at { $current } MT/s, but it is rated for { $rated } MT/s. The profile is turned on in the BIOS (on some motherboards it is called DOCP or EXPO).
+advice-profile-off-detail = It runs at { $current } MT/s, but it is rated for { $rated } MT/s. The profile is turned on in the BIOS, where it may be called XMP, DOCP or EXPO.
 advice-below-profile = The memory runs below its { $profile } profile
 advice-below-profile-detail = It runs at { $current } MT/s, but it is rated for { $rated } MT/s. The processor or the motherboard may not support more, or the BIOS may have lowered it.
 advice-unlisted-module = There may be a memory module that is not working
@@ -92,6 +142,16 @@ cpu-codename = Code name
 cpu-process = Process
 cpu-socket = Socket
 cpu-cores = Cores
+cpu-count = { $cores ->
+    [one] 1 core
+   *[other] { $cores } cores
+}, { $threads ->
+    [one] 1 thread
+   *[other] { $threads } threads
+}
+cpu-chip = Chip
+cpu-tiles-note = Each tile is a core, with its clock in MHz if it fits, and each bar is the usage of one of its threads.
+cpu-chip-note = The color is the temperature of the whole chip.
 cpu-threads = Threads
 cpu-tdp = TDP
 cpu-clock = Clock (fastest core)
@@ -115,12 +175,13 @@ cpu-extended-model = Extended model
 cpu-microcode = Microcode
 cpu-instructions = Instructions
 cpu-supported = Supported
-cpu-cores-title = Usage of each thread and clock of each core
 cpu-core = Core { $number }
 cpu-core-kind = Core { $number } { $kind }
 
 ## Motherboard
 
+board-plan = Plan
+board-note = This is a diagram of a typical motherboard: yours may have things in other places.
 board-version = Revision
 board-chipset = Chipset
 board-chipset-device = Chipset device
@@ -128,7 +189,7 @@ board-host-bridge = Processor bridge
 board-graphics-port = Graphics card connection
 bios-date = Date
 
-link-system = Motherboard supports
+link-system = Computer supports
 link-card = Card supports
 link-now = In use now
 link-note = At rest the connection slows down to save power: it goes up on its own when the card has work to do.
@@ -150,7 +211,13 @@ memory-available = Available
 memory-cached = Cache
 memory-total = Total
 memory-swap = Swap
-memory-module = Module
+memory-slots-title = Slots
+memory-slots-hint = Choose one to see its module
+memory-channel = Channel { $channel }
+memory-unlisted = Module at { $address }
+memory-not-counted = The BIOS does not count it
+memory-speed-mark = The mark is the speed in use: { $speed } MT/s.
+memory-slot = Slot
 memory-empty = Empty
 memory-each-part = Each soldered part
 memory-part-number = Part number
@@ -164,7 +231,7 @@ memory-speeds = What the module supports
 memory-speeds-note = The numbers are CL-tRCD-tRP-tRAS-tRC. This is what the module says it can do, not what it is using now.
 memory-spd-pending = Reading the module's chip…
 memory-spd-missing = The system does not give the factory data of this memory, so its timings are unknown.
-memory-spd-failed = The module's chip could not be read without errors.
+memory-spd-failed = The module's chip could not be read without errors. If it keeps happening, try turning the computer off and on again.
 memory-read-again = Read again
 memory-unlisted-note = This module answers, but the BIOS does not count it. See “Worth checking” in the summary.
 
@@ -176,7 +243,9 @@ channels-uneven = Dual channel in { $dual } and single in { $single }
 ## Graphics card
 
 gpu-none = No graphics card was found.
+gpu-board = Board without its cooler
 gpu-chip = Chip
+gpu-chip-limit = Chip limit
 gpu-shaders = Shader units
 gpu-board-maker = Card manufacturer
 gpu-device-id = PCI identifier
@@ -210,6 +279,8 @@ limit-settings = Configured limit
 
 sensors-since = Minimums and maximums over the last { $time }
 sensors-reset = Reset
+sensors-no-temperatures = This computer does not report any temperature.
+sensors-ruler-note = The bar goes from the minimum to the maximum, the line is the average and the dot is now. The hatched area is past the limit, if the manufacturer publishes it, and the arrow says how far it is.
 sensors-more = Show { $count } more
 sensors-less = Show less
 column-sensor = Sensor
@@ -229,7 +300,6 @@ sensor-decoder = Video decoder
 sensor-voltage = Voltage
 sensor-fan = Fan
 sensor-current = Current
-chip-wifi = Wi-Fi card
 chip-board = Motherboard ({ $name })
 
 missing-title = Not available, and why

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 51">
+<g stroke-linejoin="round">
+<!-- Ranura -->
+<path d="M58.3 2.2L62 3.5L6.5 44.7L2.9 43.4Z" fill="#333333"/>
+<path d="M2.9 47.6L6.5 49L6.5 44.7L2.9 43.4Z" fill="#292929"/>
+<path d="M62 7.8L6.5 49L6.5 44.7L62 3.5Z" fill="#1a1a1a"/>
+<path d="M58.3 2.2L62 3.5L62 7.8L6.5 49L2.9 47.6L2.9 43.4Z" fill="none" stroke="#b8b8b8" stroke-width="0.9"/>
+<path d="M6.5 44.7L2.9 43.4M6.5 44.7L62 3.5M6.5 44.7L6.5 49" fill="none" stroke="#b8b8b8" stroke-width="0.9"/>
+<path d="M56.7 4.7L58 5.2L8.2 42.2L6.9 41.7Z" fill="#000000"/>
+<!-- Trabas -->
+<path d="M58.3 2.2L62 3.5L59.2 5.6L55.5 4.3Z" fill="#333333" stroke="#b8b8b8" stroke-width="0.9"/>
+<path d="M5.7 41.3L9.4 42.6L6.5 44.7L2.9 43.4Z" fill="#333333" stroke="#b8b8b8" stroke-width="0.9"/>
+</g>
+</svg>

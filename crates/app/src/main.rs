@@ -5,29 +5,36 @@
 //! - `sampler`: lo que cambia, medido cada tanto en un hilo aparte.
 //! - `live`: de una medición a la lista de sensores, con sus nombres.
 //! - `machine`: las tres cosas juntas. Es lo que miran las páginas.
+//! - `parts`: cada parte del equipo con sus temperaturas. `heat`: qué color le toca a cada una.
 //! - `sheet`, `format`, `advice`: datos convertidos en texto, sin nada de la ventana.
-//! - `pages`: una página por archivo. `report`: lo mismo, como texto.
-//! - `ui`: filas, tarjetas y gráficos. `app`, `menu`, `panels`: la ventana.
+//! - `pages`: las páginas, cada una con su archivo y su carpeta. `report`: lo mismo, como texto.
+//! - `glass`: que se lea en una ventana de vidrio.
+//! - `ui`: las piezas de las páginas, los gráficos y los dibujos. `app`, `menu`, `tabs`, `panels`: la ventana.
 //! - `config`, `i18n`: las preferencias y los idiomas.
 
 mod advice;
 mod app;
 mod config;
 mod format;
+mod glass;
 mod hardware;
+mod heat;
 mod i18n;
 mod live;
 mod machine;
 mod menu;
 mod pages;
 mod panels;
+mod parts;
 mod report;
 mod sampler;
 mod sheet;
+mod tabs;
 mod ui;
 
+use app::WINDOW_SIZE;
 use config::Config;
-use cosmic::iced::{Limits, Size};
+use cosmic::iced::Limits;
 use hardware::Hardware;
 use machine::Machine;
 use pages::Page;
@@ -100,7 +107,7 @@ fn open_window(page: Page) -> cosmic::iced::Result {
     let (config_store, config) = Config::load(app::APP_ID);
     i18n::select(config.language.code());
     let settings = cosmic::app::Settings::default()
-        .size(Size::new(1000.0, 720.0))
+        .size(WINDOW_SIZE)
         .size_limits(Limits::NONE.min_width(360.0).min_height(320.0))
         .theme(config.theme.theme());
     let flags = app::Flags {

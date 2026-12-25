@@ -1,36 +1,17 @@
 //! «CPU»: qué procesador es, cómo está trabajando y qué hace cada núcleo.
 
-use crate::app::Message;
+mod view;
+
 use crate::fl;
-use crate::format::{self, NOTHING, Units, decimal, megahertz, percent};
+use crate::format::{self, NOTHING, Units, decimal, megahertz, or_nothing, percent};
 use crate::hardware::Hardware;
 use crate::live::ids;
 use crate::machine::Machine;
-use crate::pages::activity;
 use crate::sheet::Section;
-use crate::ui;
-use cosmic::widget::segmented_button::SingleSelectModel;
-use cosmic::widget::{self, column, settings};
-use cosmic::{Element, theme};
-use cpuw_cpu::{Cache, CacheKind, Core, CoreKind, CoreSample, Cpu, Power, Signature};
+use cpuw_cpu::{Cache, CacheKind, Core, CoreKind, Cpu, Power, Signature};
+use cpuw_sensors::Quantity;
 
-/// Las pestañas de la página.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Tab {
-    Processor,
-    Cores,
-}
-
-pub fn tabs() -> SingleSelectModel {
-    SingleSelectModel::builder()
-        .insert(|tab| {
-            tab.text(fl!("cpu-processor"))
-                .data(Tab::Processor)
-                .activate()
-        })
-        .insert(|tab| tab.text(fl!("cpu-cores")).data(Tab::Cores))
-        .build()
-}
+pub use view::view;
 
 pub fn sections(machine: &Machine, units: Units) -> Vec<Section> {
     let cpu = &machine.hardware.cpu;
@@ -48,6 +29,8 @@ pub fn sections(machine: &Machine, units: Units) -> Vec<Section> {
 
 fn identity(hardware: &Hardware, units: Units) -> Section {
     let cpu = &hardware.cpu;
+    let topology = &cpu.topology;
+    let has_cores = !topology.cores.is_empty();
     let long_name = (cpu.specification != cpu.name).then_some(&cpu.specification);
     Section::new(fl!("cpu-processor"))
         .or_unknown(fl!("name"), hardware.cpu_name())
@@ -56,8 +39,14 @@ fn identity(hardware: &Hardware, units: Units) -> Section {
         .maybe(fl!("architecture"), cpu.architecture)
         .maybe(fl!("cpu-process"), cpu.process)
         .maybe(fl!("cpu-socket"), cpu.socket)
-        .row(fl!("cpu-cores"), cores_text(&cpu.topology.cores))
-        .row(fl!("cpu-threads"), cpu.topology.threads().to_string())
+        .or_unknown(
+            fl!("cpu-cores"),
+            has_cores.then(|| cores_text(&topology.cores)),
+        )
+        .or_unknown(
+            fl!("cpu-threads"),
+            has_cores.then(|| topology.threads().to_string()),
+        )
         .maybe(fl!("cpu-tdp"), cpu.tdp.map(|watts| format!("{watts} W")))
         .maybe(
             fl!("max-temperature"),
@@ -88,15 +77,12 @@ fn cores_text(cores: &[Core]) -> String {
 fn now(machine: &Machine, units: Units) -> Section {
     let cpu = &machine.hardware.cpu;
     let sample = &machine.sample.cpu;
-    let show = |value: Option<f64>, text: fn(f64) -> String| {
-        value.map_or_else(|| NOTHING.to_string(), text)
-    };
     let temperature = machine
         .track(&ids::cpu_temperature())
         .and_then(|track| track.now)
         .map(|value| units.temperature(value));
     let power = match sample.power {
-        Power::Watts(watts) => Some(format!("{} W", decimal(watts, 1))),
+        Power::Watts(watts) => Some(units.show(Quantity::Power, watts)),
         Power::Measuring => Some(NOTHING.into()),
         Power::NeedsRoot => Some(fl!("needs-root")),
         Power::Unsupported => None,
@@ -105,7 +91,7 @@ fn now(machine: &Machine, units: Units) -> Section {
     // tampoco informa su consumo, es muy viejo o es virtual, y no hay nada reservado.
     let voltage = (sample.power != Power::Unsupported).then(|| fl!("needs-root"));
     let section = Section::new(fl!("now"))
-        .row(fl!("cpu-clock"), show(sample.clock, megahertz))
+        .row(fl!("cpu-clock"), or_nothing(sample.clock, megahertz))
         .maybe(
             fl!("cpu-multiplier"),
             sample
@@ -121,7 +107,7 @@ fn now(machine: &Machine, units: Units) -> Section {
             cpu.clock_range
                 .map(|(min, max)| format!("{min:.0} – {max:.0} MHz")),
         )
-        .row(fl!("usage"), show(sample.usage, percent))
+        .row(fl!("usage"), or_nothing(sample.usage, percent))
         .maybe(fl!("temperature"), temperature)
         .maybe(fl!("power"), power)
         .maybe(fl!("cpu-voltage"), voltage)
@@ -186,58 +172,6 @@ fn signature(cpu: &Cpu) -> Section {
 fn instructions(cpu: &Cpu) -> Section {
     let list = (!cpu.instructions.is_empty()).then(|| cpu.instructions.join(", "));
     Section::new(fl!("cpu-instructions")).maybe(fl!("cpu-supported"), list)
-}
-
-pub fn view<'a>(
-    machine: &'a Machine,
-    units: Units,
-    tabs: &'a SingleSelectModel,
-    width: f32,
-) -> Element<'a, Message> {
-    let body = match tabs.active_data() {
-        Some(Tab::Cores) => view_cores(machine),
-        _ => view_processor(machine, units, width),
-    };
-    column![
-        widget::tab_bar::horizontal(tabs).on_activate(Message::SelectCpuTab),
-        body
-    ]
-    .spacing(theme::spacing().space_m)
-    .into()
-}
-
-fn view_processor(machine: &Machine, units: Units, width: f32) -> Element<'_, Message> {
-    let (usage, temperature) = (ids::cpu_usage(), ids::cpu_temperature());
-    column![activity(machine, &usage, &temperature, units, width)]
-        .extend(sections(machine, units).into_iter().map(ui::section))
-        .spacing(theme::spacing().space_m)
-        .into()
-}
-
-fn view_cores(machine: &Machine) -> Element<'_, Message> {
-    let cores = &machine.hardware.cpu.topology.cores;
-    cores
-        .iter()
-        .zip(&machine.sample.cpu.cores)
-        .fold(
-            settings::section().title(fl!("cpu-cores-title")),
-            |section, (core, sample)| section.add(view_core(core, sample)),
-        )
-        .into()
-}
-
-/// Un núcleo: una barra de uso por hilo y su frecuencia.
-fn view_core<'a>(core: &Core, sample: &CoreSample) -> Element<'a, Message> {
-    let number = core.number;
-    let name = match core.kind {
-        CoreKind::Standard => fl!("cpu-core", number = number),
-        CoreKind::Performance => fl!("cpu-core-kind", number = number, kind = "P"),
-        CoreKind::Efficient => fl!("cpu-core-kind", number = number, kind = "E"),
-        CoreKind::LowPower => fl!("cpu-core-kind", number = number, kind = "LP"),
-    };
-    let levels = sample.threads.iter().map(|thread| thread.usage);
-    let clock = sample.clock.map_or_else(|| NOTHING.into(), megahertz);
-    ui::bars(name, levels, clock)
 }
 
 #[cfg(test)]

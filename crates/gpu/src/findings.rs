@@ -72,6 +72,7 @@ mod tests {
             revision: 0xa1,
             driver: Some("nvidia".to_string()),
             primary: true,
+            is_integrated: false,
             card_link: Some(link),
             system_link: Some(link),
             resizable_bar: Some(bar(32 * GIB)),

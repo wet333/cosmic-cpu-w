@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 61 93">
+<g stroke-linejoin="round">
+<!-- Eje hasta la ranura -->
+<path d="M30.4 90.5L30.4 54.4" fill="none" stroke="#6b6b6b" stroke-width="0.9" stroke-dasharray="10 3 2 3"/>
+<!-- Módulo -->
+<path d="M53.5 2.7L58.6 4.6L7.4 42.6L2.3 40.8Z" fill="#db0000"/>
+<path d="M2.3 72.5L7.4 74.4L7.4 42.6L2.3 40.8Z" fill="#9e0000"/>
+<path d="M58.6 36.4L7.4 74.4L7.4 42.6L58.6 4.6Z" fill="#700000"/>
+<path d="M53.5 2.7L58.6 4.6L58.6 36.4L7.4 74.4L2.3 72.5L2.3 40.8Z" fill="none" stroke="#f2f2f2" stroke-width="1.3" stroke-dasharray="5 3"/>
+<path d="M7.4 42.6L2.3 40.8M7.4 42.6L58.6 4.6M7.4 42.6L7.4 74.4" fill="none" stroke="#f2f2f2" stroke-width="0.9"/>
+<!-- Chips -->
+<path d="M55.7 27.9L46.5 34.7L46.5 18.9L55.7 12Z" fill="#330000" stroke="#e68080" stroke-width="0.9"/>
+<path d="M43.6 36.9L34.4 43.7L34.4 27.8L43.6 21Z" fill="#330000" stroke="#e68080" stroke-width="0.9"/>
+<path d="M31.6 45.8L22.3 52.7L22.3 36.8L31.6 29.9Z" fill="#330000" stroke="#e68080" stroke-width="0.9"/>
+<path d="M19.5 54.8L10.2 61.7L10.2 45.8L19.5 38.9Z" fill="#330000" stroke="#e68080" stroke-width="0.9"/>
+<!-- Contactos -->
+<path d="M56.4 36.9L56.4 32.1M53.6 39L53.6 34.2M50.8 41.1L50.8 36.3M47.9 43.2L47.9 38.5M45.1 45.3L45.1 40.6M42.2 47.4L42.2 42.7M39.4 49.6L39.4 44.8M36.5 51.7L36.5 46.9M33.7 53.8L33.7 49M28 58L28 53.2M25.2 60.1L25.2 55.4M22.3 62.2L22.3 57.5M19.5 64.3L19.5 59.6M16.6 66.5L16.6 61.7M13.8 68.6L13.8 63.8M10.9 70.7L10.9 65.9" fill="none" stroke="#e68080" stroke-width="0.9"/>
+</g>
+</svg>

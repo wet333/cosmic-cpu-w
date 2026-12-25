@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 259 147">
+<g stroke-linejoin="round">
+<!-- Ejes de la memoria: salen del módulo de adentro, así no se ven entre los dos -->
+<path d="M24.1 4.4L72.8 22.1" fill="none" stroke="#6b6b6b" stroke-width="0.9" stroke-dasharray="10 3 2 3"/>
+<path d="M2.7 20.2L51.5 38" fill="none" stroke="#6b6b6b" stroke-width="0.9" stroke-dasharray="10 3 2 3"/>
+<!-- Placa -->
+<path d="M232.4 61.7L185.4 96.5L185.4 93.4L232.4 58.5Z" fill="#700000"/>
+<path d="M16 69.5L223.2 144.9L223.2 141.7L16 66.3Z" fill="#9e0000"/>
+<path d="M254.5 121.7L223.2 144.9L223.2 141.7L254.5 118.5Z" fill="#700000"/>
+<path d="M94.2 8.2L232.4 58.5L185.4 93.4L254.5 118.5L223.2 141.7L16 66.3Z" fill="#590d0d"/>
+<path d="M94.2 8.2L232.4 58.5L232.4 61.7L188.3 94.4L188.3 94.4L254.5 118.5L254.5 121.7L223.2 144.9L16 69.5L16 66.3Z" fill="none" stroke="#f2f2f2" stroke-width="1.7" stroke-dasharray="5 3"/>
+<path d="M16 66.3L223.2 141.7M223.2 141.7L254.5 118.5M223.2 141.7L223.2 144.9M232.4 58.5L185.4 93.4M185.4 93.4L188.3 94.4" fill="none" stroke="#f2f2f2" stroke-width="0.9"/>
+<!-- Lugares de los chips -->
+<path d="M88.3 27.3L122.8 39.8L101.4 55.7L66.9 43.1Z" fill="#080808" stroke="#6b6b6b" stroke-width="0.9"/>
+<path d="M91.6 34.4L108.8 40.7L98.1 48.6L80.9 42.3Z" fill="none" stroke="#424242" stroke-width="0.9"/>
+<path d="M143.1 47.2L181.7 61.3L160.4 77.1L121.8 63.1Z" fill="#080808" stroke="#6b6b6b" stroke-width="0.9"/>
+<path d="M147.4 54.7L166.7 61.7L156 69.7L136.7 62.6Z" fill="none" stroke="#424242" stroke-width="0.9"/>
+<!-- Bobinas, chips y conector de la batería -->
+<path d="M107.4 63.9L116.6 67.2L110.9 71.4L101.7 68.1Z" fill="#333333"/>
+<path d="M101.7 72.3L110.9 75.7L110.9 71.4L101.7 68.1Z" fill="#1f1f1f"/>
+<path d="M116.6 71.4L110.9 75.7L110.9 71.4L116.6 67.2Z" fill="#141414"/>
+<path d="M107.4 63.9L116.6 67.2L116.6 71.4L110.9 75.7L101.7 72.3L101.7 68.1Z" fill="none" stroke="#6b6b6b" stroke-width="0.9"/>
+<path d="M110.9 71.4L101.7 68.1M110.9 71.4L116.6 67.2M110.9 71.4L110.9 75.7" fill="none" stroke="#6b6b6b" stroke-width="0.9"/>
+<path d="M120.6 68.7L129.8 72L124.1 76.2L115 72.9Z" fill="#333333"/>
+<path d="M115 77.1L124.1 80.5L124.1 76.2L115 72.9Z" fill="#1f1f1f"/>
+<path d="M129.8 76.2L124.1 80.5L124.1 76.2L129.8 72Z" fill="#141414"/>
+<path d="M120.6 68.7L129.8 72L129.8 76.2L124.1 80.5L115 77.1L115 72.9Z" fill="none" stroke="#6b6b6b" stroke-width="0.9"/>
+<path d="M124.1 76.2L115 72.9M124.1 76.2L129.8 72M124.1 76.2L124.1 80.5" fill="none" stroke="#6b6b6b" stroke-width="0.9"/>
+<path d="M133.8 73.5L143 76.8L137.3 81L128.2 77.7Z" fill="#333333"/>
+<path d="M128.2 81.9L137.3 85.3L137.3 81L128.2 77.7Z" fill="#1f1f1f"/>
+<path d="M143 81L137.3 85.3L137.3 81L143 76.8Z" fill="#141414"/>
+<path d="M133.8 73.5L143 76.8L143 81L137.3 85.3L128.2 81.9L128.2 77.7Z" fill="none" stroke="#6b6b6b" stroke-width="0.9"/>
+<path d="M137.3 81L128.2 77.7M137.3 81L143 76.8M137.3 81L137.3 85.3" fill="none" stroke="#6b6b6b" stroke-width="0.9"/>
+<path d="M147.1 78.3L156.2 81.6L150.5 85.8L141.4 82.5Z" fill="#333333"/>
+<path d="M141.4 86.7L150.5 90.1L150.5 85.8L141.4 82.5Z" fill="#1f1f1f"/>
+<path d="M156.2 85.9L150.5 90.1L150.5 85.8L156.2 81.6Z" fill="#141414"/>
+<path d="M147.1 78.3L156.2 81.6L156.2 85.9L150.5 90.1L141.4 86.7L141.4 82.5Z" fill="none" stroke="#6b6b6b" stroke-width="0.9"/>
+<path d="M150.5 85.8L141.4 82.5M150.5 85.8L156.2 81.6M150.5 85.8L150.5 90.1" fill="none" stroke="#6b6b6b" stroke-width="0.9"/>
+<path d="M72.1 58.4L92.4 65.8L78.2 76.3L57.9 68.9Z" fill="#333333" stroke="#6b6b6b" stroke-width="0.9"/>
+<path d="M183 101.9L203.3 109.3L189.1 119.9L168.8 112.5Z" fill="#333333" stroke="#6b6b6b" stroke-width="0.9"/>
+<path d="M95.5 83.9L124 94.3L119 98L90.6 87.6Z" fill="#333333"/>
+<path d="M90.6 91.9L119 102.2L119 98L90.6 87.6Z" fill="#1f1f1f"/>
+<path d="M124 98.5L119 102.2L119 98L124 94.3Z" fill="#141414"/>
+<path d="M95.5 83.9L124 94.3L124 98.5L119 102.2L90.6 91.9L90.6 87.6Z" fill="none" stroke="#6b6b6b" stroke-width="0.9"/>
+<path d="M119 98L90.6 87.6M119 98L124 94.3M119 98L119 102.2" fill="none" stroke="#6b6b6b" stroke-width="0.9"/>
+<!-- Zócalos del SSD, de la memoria y del Wi-Fi -->
+<path d="M96.3 2.6L102.4 4.8L88.9 14.8L82.8 12.6Z" fill="#333333"/>
+<path d="M82.8 19L88.9 21.2L88.9 14.8L82.8 12.6Z" fill="#1f1f1f"/>
+<path d="M102.4 11.2L88.9 21.2L88.9 14.8L102.4 4.8Z" fill="#141414"/>
+<path d="M96.3 2.6L102.4 4.8L102.4 11.2L88.9 21.2L82.8 19L82.8 12.6Z" fill="none" stroke="#b8b8b8" stroke-width="0.9"/>
+<path d="M88.9 14.8L82.8 12.6M88.9 14.8L102.4 4.8M88.9 14.8L88.9 21.2" fill="none" stroke="#b8b8b8" stroke-width="0.9"/>
+<path d="M79.2 15.3L85.3 17.5L51.2 42.8L45.1 40.6Z" fill="#333333"/>
+<path d="M45.1 47L51.2 49.2L51.2 42.8L45.1 40.6Z" fill="#1f1f1f"/>
+<path d="M85.3 23.8L51.2 49.2L51.2 42.8L85.3 17.5Z" fill="#141414"/>
+<path d="M79.2 15.3L85.3 17.5L85.3 23.8L51.2 49.2L45.1 47L45.1 40.6Z" fill="none" stroke="#b8b8b8" stroke-width="0.9"/>
+<path d="M51.2 42.8L45.1 40.6M51.2 42.8L85.3 17.5M51.2 42.8L51.2 49.2" fill="none" stroke="#b8b8b8" stroke-width="0.9"/>
+<path d="M38 45.9L44.1 48.1L27 60.8L20.9 58.6Z" fill="#333333"/>
+<path d="M20.9 64.9L27 67.1L27 60.8L20.9 58.6Z" fill="#1f1f1f"/>
+<path d="M44.1 54.5L27 67.1L27 60.8L44.1 48.1Z" fill="#141414"/>
+<path d="M38 45.9L44.1 48.1L44.1 54.5L27 67.1L20.9 64.9L20.9 58.6Z" fill="none" stroke="#b8b8b8" stroke-width="0.9"/>
+<path d="M27 60.8L20.9 58.6M27 60.8L44.1 48.1M27 60.8L27 67.1" fill="none" stroke="#b8b8b8" stroke-width="0.9"/>
+<!-- Conectores del costado -->
+<path d="M238.9 108L256.1 114.3L249 119.6L231.8 113.3Z" fill="#333333"/>
+<path d="M231.8 119.7L249 126L249 119.6L231.8 113.3Z" fill="#1f1f1f"/>
+<path d="M256.1 120.7L249 126L249 119.6L256.1 114.3Z" fill="#141414"/>
+<path d="M238.9 108L256.1 114.3L256.1 120.7L249 126L231.8 119.7L231.8 113.3Z" fill="none" stroke="#b8b8b8" stroke-width="0.9"/>
+<path d="M249 119.6L231.8 113.3M249 119.6L256.1 114.3M249 119.6L249 126" fill="none" stroke="#b8b8b8" stroke-width="0.9"/>
+<path d="M227.5 116.5L244.8 122.8L237.7 128L220.4 121.8Z" fill="#333333"/>
+<path d="M220.4 128.1L237.7 134.4L237.7 128L220.4 121.8Z" fill="#1f1f1f"/>
+<path d="M244.8 129.1L237.7 134.4L237.7 128L244.8 122.8Z" fill="#141414"/>
+<path d="M227.5 116.5L244.8 122.8L244.8 129.1L237.7 134.4L220.4 128.1L220.4 121.8Z" fill="none" stroke="#b8b8b8" stroke-width="0.9"/>
+<path d="M237.7 128L220.4 121.8M237.7 128L244.8 122.8M237.7 128L237.7 134.4" fill="none" stroke="#b8b8b8" stroke-width="0.9"/>
+</g>
+</svg>

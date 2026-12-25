@@ -6,6 +6,7 @@
 
 use crate::spd::{self, Error};
 use std::fs::File;
+use std::io::ErrorKind;
 use std::os::unix::fs::FileExt;
 use std::path::Path;
 use std::thread::sleep;
@@ -88,7 +89,11 @@ fn read_chunk(file: &File, offset: u64) -> Option<[u8; CHUNK]> {
     let mut previous = None;
     for _ in 0..MAX_TRIES {
         let mut chunk = [0; CHUNK];
-        if file.read_exact_at(&mut chunk, offset).is_err() {
+        if let Err(error) = file.read_exact_at(&mut chunk, offset) {
+            // El bus quedó trabado y el kernel no pudo reiniciarlo: insistir solo llena su registro.
+            if error.kind() == ErrorKind::ResourceBusy {
+                return None;
+            }
             sleep(PAUSE);
             continue;
         }

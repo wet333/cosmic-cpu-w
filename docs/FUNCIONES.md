@@ -48,6 +48,7 @@ La lista de lo que muestra la app y de lo que falta. Sirve para elegir qué sigu
 | Ventiladores y voltajes de la placa madre | ✅ si está cargado su driver; si no, la app explica cómo |
 | Temperatura de discos NVMe | ✅ |
 | Temperatura de discos SATA | ✅ si está cargado `drivetemp` |
+| Gráfico de la temperatura y el uso | ✅ el último minuto de la CPU, la memoria y la placa de video |
 | Gráfico del sensor que uno elija | 🔜 |
 | Guardar las mediciones en un archivo CSV | 🔜 |
 | Avisar cuando algo se calienta demasiado | 🔜 |
@@ -70,6 +71,10 @@ La lista de lo que muestra la app y de lo que falta. Sirve para elegir qué sigu
 
 ## Además de los datos
 
+- **El mapa de temperaturas**: el equipo despiezado como en un plano, torre o notebook, con cada parte del color de sus
+  grados. La que no se puede medir queda gris, con líneas cortadas, y la lista de al lado dice por qué.
+- **Cuánto falta para el límite**: cada temperatura se compara con la máxima que publica su fabricante, y no con un
+  número inventado.
 - **«Para revisar»**: compara lo que hay con lo que podría haber. Un perfil XMP apagado, un módulo que la BIOS
   no cuenta, canales desparejos, Resizable BAR apagado, la placa de video en una
   ranura angosta.

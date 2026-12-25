@@ -1,74 +1,74 @@
-//! Las filas: «nombre · valor», con barras y de la tabla de sensores.
+//! Las filas de una lista que se puede tocar, y las temperaturas escritas sobre su color.
 
+use super::balloon::Balloon;
+use super::fields::background;
+use super::paint::number_font;
+use super::words::{figure, muted, one_line};
 use crate::app::Message;
-use crate::sheet::{Row, Section};
-use cosmic::iced::core::text::{Ellipsize, EllipsizeHeightLimit, Wrapping};
+use crate::heat;
 use cosmic::iced::{Alignment, Length};
-use cosmic::widget::{self, column, list, row, settings, text};
-use cosmic::{Element, Theme, theme};
+use cosmic::widget::{button, column, container, mouse_area, row, text};
+use cosmic::{Element, font, theme};
 
-/// Una ficha entera, con su aclaración abajo. Tocar una fila copia su valor.
-pub fn section<'a>(section: Section) -> Element<'a, Message> {
-    let rows = section.rows.into_iter().map(section_row);
-    let list = settings::section().title(section.title).extend(rows);
-    match section.note {
-        Some(note) => column![list, text::caption(note)]
-            .spacing(theme::spacing().space_xxs)
-            .into(),
-        None => list.into(),
+/// El ancho de [`temperature_plate`].
+pub const TEMPERATURE_WIDTH: f32 = 66.0;
+
+/// Una fila de una lista: un globo a la izquierda, un nombre con su detalle y un valor a la derecha.
+pub struct Item {
+    pub balloon: Balloon,
+    pub name: String,
+    pub detail: Option<String>,
+    pub value: Option<String>,
+    /// Qué hacer cuando el puntero entra, cuando sale y cuando se toca.
+    pub messages: [Message; 3],
+}
+
+impl Item {
+    pub fn view<'a>(self) -> Element<'a, Message> {
+        let spacing = theme::spacing();
+        let name = one_line(text::body(self.name).font(font::semibold()));
+        let detail = self
+            .detail
+            .map(|detail| one_line(muted(text::caption(detail))));
+        let words = column![name].push_maybe(detail).width(Length::Fill);
+        let content = row![self.balloon.view(), words]
+            .push_maybe(self.value.map(|value| figure(&value, 20.0)))
+            .spacing(spacing.space_xs)
+            .align_y(Alignment::Center);
+
+        let [enter, leave, press] = self.messages;
+        let button = button::custom(content)
+            .padding([spacing.space_xxs, spacing.space_s])
+            .width(Length::Fill)
+            .class(theme::Button::ListItem([0.0; 4]))
+            .on_press(press);
+        // Señalada acá o en el dibujo, la fila entera queda marcada.
+        let is_pointed = self.balloon.is_pointed;
+        let ink = if is_pointed { 0.09 } else { 0.0 };
+        let area = mouse_area(container(button).class(background(move |paint| paint.trace(ink))))
+            .on_enter(enter.clone())
+            .on_exit(leave);
+        if is_pointed {
+            area.into()
+        } else {
+            // Si el puntero salió por el borde de la página, la fila no se enteró: al volver no avisa que
+            // entró, pero sí que se mueve.
+            area.on_move(move |_| enter.clone()).into()
+        }
     }
 }
 
-/// `flex_item`: si el valor es largo, baja a otra línea en vez de aplastar al nombre.
-fn section_row<'a>(row: Row) -> list::ListButton<'a, Message> {
-    let value = text::body(row.value.clone()).wrapping(Wrapping::Word);
-    list::button(settings::flex_item(row.label, value)).on_press(Message::Copy(row.value))
-}
-
-/// Una fila con una o más barras del mismo ancho. Cada nivel va de 0 a 100; `None` es una barra vacía.
-pub fn bars<'a>(
-    name: String,
-    levels: impl Iterator<Item = Option<f64>>,
-    value: String,
-) -> Element<'a, Message> {
-    let bar = |level: Option<f64>| {
-        let level = level.unwrap_or(0.0).clamp(0.0, 100.0) / 100.0;
-        widget::determinate_linear(level as f32)
-            .girth(8.0)
-            .width(Length::Fill)
-            .into()
-    };
-    let spacing = theme::spacing();
-    let bars = widget::Row::with_children(levels.map(bar)).spacing(spacing.space_xxs);
-    row![
-        one_line(text::body(name)).width(96.0),
-        bars.width(Length::Fill),
-        one_line(text::body(value))
-            .align_x(Alignment::End)
-            .width(132.0),
-    ]
-    .spacing(spacing.space_xs)
-    .align_y(Alignment::Center)
-    .into()
-}
-
-/// Una fila de la tabla de sensores: el nombre ocupa lo que dejan libre los valores.
-///
-/// Las columnas tienen un ancho fijo para que no se muevan cuando cambian los números.
-pub fn table_row<'a>(
-    label: widget::Text<'a, Theme>,
-    values: impl Iterator<Item = widget::Text<'a, Theme>>,
-) -> widget::Row<'a, Message, Theme> {
-    let label = one_line(label).width(Length::Fill);
-    let values = values.map(|value| {
-        let value = one_line(value).align_x(Alignment::End).width(92.0);
-        value.into()
-    });
-    row![label].extend(values).align_y(Alignment::Center)
-}
-
-/// Lo que no entra en una línea se corta con «…».
-fn one_line(text: widget::Text<'_, Theme>) -> widget::Text<'_, Theme> {
-    text.wrapping(Wrapping::None)
-        .ellipsize(Ellipsize::End(EllipsizeHeightLimit::Lines(1)))
+/// Una temperatura escrita sobre su color.
+pub fn temperature_plate<'a>(shown: String, celsius: Option<f64>) -> Element<'a, Message> {
+    let mut shown = text::body(shown).font(number_font());
+    if celsius.is_some() {
+        shown = shown.class(theme::Text::Color(heat::INK));
+    }
+    container(shown)
+        .center_x(TEMPERATURE_WIDTH)
+        .center_y(28.0)
+        .class(background(move |paint| {
+            celsius.map_or(paint.trace(0.09), heat::color)
+        }))
+        .into()
 }

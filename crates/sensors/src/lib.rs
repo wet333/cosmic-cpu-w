@@ -1,7 +1,8 @@
 //! La memoria de los sensores: el valor de ahora, el mínimo, el máximo, el promedio y el último rato.
 //!
-//! No sabe de dónde salen los valores ni cómo se muestran. Cada lectura se anota con
-//! [`Sensors::record`] y se consulta con [`Sensors::get`].
+//! No sabe de dónde salen los valores ni cómo se muestran. Cada medición empieza con
+//! [`Sensors::next_reading`], anota sus lecturas con [`Sensors::record`] y se consulta con
+//! [`Sensors::get`].
 
 use std::collections::{HashMap, VecDeque};
 
@@ -54,11 +55,12 @@ pub struct Track {
     pub max: f64,
     sum: f64,
     count: u32,
-    history: VecDeque<f64>,
+    /// Un lugar por medición, aunque no se haya podido leer: así cada uno es siempre el mismo rato.
+    history: VecDeque<Option<f64>>,
 }
 
 impl Track {
-    /// Cuántas lecturas guarda [`Track::history`].
+    /// Cuántas mediciones guarda [`Track::history`].
     pub const HISTORY: usize = 60;
 
     fn new(quantity: Quantity, value: f64) -> Self {
@@ -69,28 +71,36 @@ impl Track {
             max: value,
             sum: 0.0,
             count: 0,
-            history: VecDeque::with_capacity(Self::HISTORY),
+            history: VecDeque::from([None]),
         }
     }
 
+    /// Un lugar vacío para la próxima lectura.
+    fn leave_gap(&mut self) {
+        if self.history.len() == Self::HISTORY {
+            self.history.pop_front();
+        }
+        self.history.push_back(None);
+    }
+
+    /// Ocupa el último lugar.
     fn push(&mut self, value: f64) {
         self.now = Some(value);
         self.min = self.min.min(value);
         self.max = self.max.max(value);
         self.sum += value;
         self.count += 1;
-        if self.history.len() == Self::HISTORY {
-            self.history.pop_front();
+        if let Some(last) = self.history.back_mut() {
+            *last = Some(value);
         }
-        self.history.push_back(value);
     }
 
     pub fn average(&self) -> f64 {
         self.sum / f64::from(self.count.max(1))
     }
 
-    /// Las últimas lecturas, la más nueva al final.
-    pub fn history(&self) -> &VecDeque<f64> {
+    /// Las últimas mediciones, la más nueva al final. `None` son las que no se pudieron leer.
+    pub fn history(&self) -> &VecDeque<Option<f64>> {
         &self.history
     }
 }
@@ -102,20 +112,35 @@ pub struct Sensors {
 }
 
 impl Sensors {
-    /// Anota una lectura. Con `None` el sensor queda sin valor actual, pero conserva su mínimo, su
-    /// máximo y su promedio.
+    /// Empieza una medición. El sensor que no se anote queda sin valor actual, pero conserva su
+    /// mínimo, su máximo y su promedio.
+    pub fn next_reading(&mut self) {
+        for track in self.tracks.values_mut() {
+            track.now = None;
+            track.leave_gap();
+        }
+    }
+
+    /// Pasó un rato sin medir: lo de antes y lo de después no van seguidos en la historia.
+    pub fn leave_gap(&mut self) {
+        self.tracks.values_mut().for_each(Track::leave_gap);
+    }
+
+    /// Vacía la historia, y conserva lo demás. Hace falta si cambia cada cuánto se mide: cada lugar de la
+    /// historia es siempre el mismo rato.
+    pub fn forget_history(&mut self) {
+        for track in self.tracks.values_mut() {
+            track.history.clear();
+        }
+    }
+
+    /// Anota una lectura. Con `None` no hace nada.
     pub fn record(&mut self, id: SensorId, quantity: Quantity, value: Option<f64>) {
-        match value.filter(|v| v.is_finite()) {
-            Some(value) => self
-                .tracks
-                .entry(id)
+        if let Some(value) = value.filter(|value| value.is_finite()) {
+            let track = self.tracks.entry(id);
+            track
                 .or_insert_with(|| Track::new(quantity, value))
-                .push(value),
-            None => {
-                if let Some(track) = self.tracks.get_mut(&id) {
-                    track.now = None;
-                }
-            }
+                .push(value);
         }
     }
 
@@ -141,9 +166,22 @@ mod tests {
     fn sensors(values: &[Option<f64>]) -> Sensors {
         let mut sensors = Sensors::default();
         for value in values {
+            sensors.next_reading();
             sensors.record(id(), Quantity::Temperature, *value);
         }
         sensors
+    }
+
+    #[test]
+    fn forgetting_the_history_keeps_min_max_and_average() {
+        let mut sensors = sensors(&[Some(50.0), Some(70.0)]);
+        sensors.forget_history();
+        let track = sensors.get(&id()).unwrap();
+        assert!(track.history().is_empty());
+        assert_eq!((track.min, track.max, track.average()), (50.0, 70.0, 60.0));
+        sensors.next_reading();
+        sensors.record(id(), Quantity::Temperature, Some(60.0));
+        assert_eq!(sensors.get(&id()).unwrap().history(), &[Some(60.0)]);
     }
 
     #[test]
@@ -160,6 +198,18 @@ mod tests {
         let track = sensors.get(&id()).unwrap();
         assert_eq!(track.now, None);
         assert_eq!((track.min, track.max, track.average()), (50.0, 50.0, 50.0));
+        assert_eq!(track.history(), &[Some(50.0), None]);
+    }
+
+    #[test]
+    fn a_pause_leaves_a_gap_in_the_history() {
+        let mut sensors = sensors(&[Some(50.0)]);
+        sensors.leave_gap();
+        assert_eq!(sensors.get(&id()).unwrap().now, Some(50.0));
+        sensors.next_reading();
+        sensors.record(id(), Quantity::Temperature, Some(60.0));
+        let track = sensors.get(&id()).unwrap();
+        assert_eq!(track.history(), &[Some(50.0), None, Some(60.0)]);
     }
 
     #[test]
@@ -173,7 +223,7 @@ mod tests {
         let sensors = sensors(&values);
         let history = sensors.get(&id()).unwrap().history();
         assert_eq!(history.len(), Track::HISTORY);
-        assert_eq!(history.front(), Some(&1.0));
+        assert_eq!(history.front(), Some(&Some(1.0)));
     }
 
     #[test]

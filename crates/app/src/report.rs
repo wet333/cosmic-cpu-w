@@ -2,14 +2,14 @@
 //!
 //! No lleva números de serie, ni el nombre del equipo o del usuario.
 
-use crate::format::Units;
+use crate::format::{Units, column_titles};
 use crate::machine::Machine;
 use crate::pages::Page;
-use crate::sheet::Section;
+use crate::sheet::underlined;
 use crate::{advice, fl};
 use std::fmt::Write;
 
-/// El ancho de la columna de los nombres.
+/// El ancho de la columna de los sensores.
 const LABEL: usize = 34;
 /// El ancho de cada columna de la tabla de sensores.
 const VALUE: usize = 12;
@@ -18,7 +18,8 @@ pub fn text(machine: &Machine, units: Units) -> String {
     let mut out = format!("CPU-W {}\n", env!("CARGO_PKG_VERSION"));
     for page in Page::ALL {
         for section in page.sections(machine, units) {
-            write_section(&mut out, &section);
+            out.push('\n');
+            out.push_str(&section.text());
         }
     }
     write_advice(&mut out, machine);
@@ -28,17 +29,7 @@ pub fn text(machine: &Machine, units: Units) -> String {
 
 /// Escribir en un `String` no puede fallar: por eso los resultados se descartan.
 fn write_title(out: &mut String, title: &str) {
-    let _ = writeln!(out, "\n{title}\n{}", "-".repeat(title.chars().count()));
-}
-
-fn write_section(out: &mut String, section: &Section) {
-    write_title(out, &section.title);
-    for row in &section.rows {
-        let _ = writeln!(out, "{:LABEL$}{}", row.label, row.value);
-    }
-    if let Some(note) = &section.note {
-        let _ = writeln!(out, "({note})");
-    }
+    let _ = write!(out, "\n{}", underlined(title));
 }
 
 fn write_advice(out: &mut String, machine: &Machine) {
@@ -54,13 +45,7 @@ fn write_advice(out: &mut String, machine: &Machine) {
 
 fn write_sensors(out: &mut String, machine: &Machine, units: Units) {
     write_title(out, &fl!("page-sensors"));
-    let columns = [
-        fl!("column-value"),
-        fl!("column-min"),
-        fl!("column-max"),
-        fl!("column-average"),
-    ];
-    write_line(out, "", &columns);
+    write_line(out, "", &column_titles());
     for group in &machine.groups {
         let tracks = group
             .all()

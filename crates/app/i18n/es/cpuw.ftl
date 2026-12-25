@@ -12,15 +12,30 @@ version = Versión
 architecture = Arquitectura
 size = Tamaño
 usage = Uso
+clock = Frecuencia
 now = Ahora mismo
 temperature = Temperatura
-max-temperature = Temperatura máxima
+temperatures = Temperaturas
+limit = Límite
+below-limit = { $difference } por debajo de su límite
+at-limit = Llegó a su límite de { $limit }
+range = Mín. { $min } · promedio { $average } · máx. { $max }
+no-data = Sin datos
+measuring-for = Midiendo desde hace
+not-to-scale = Sin escala
+last-seconds = Últimos { $seconds } segundos
+last-minutes = { $minutes ->
+    [one] Último minuto
+   *[other] Últimos { $minutes } minutos
+}
+max-temperature = Límite de temperatura
 power = Consumo
 needs-root = Linux lo reserva para el administrador
 amount-of = { $used } de { $total }
-with-max = { $now } (máx. { $max })
+with-max = { $now } (límite { $max })
 date = { $day }/{ $month }/{ $year }
 copy = Copiar
+copy-all = Copiar todo esto
 copied = Copiado
 
 ## Ventana
@@ -65,14 +80,49 @@ theme-light = Claro
 
 ## Resumen
 
+verdict-fine = Nada está cerca de su límite
+verdict-unknown-limit = No hay un límite publicado para esa temperatura.
+verdict-near-limit = { $part } está cerca de su límite
+verdict-at-limit = { $part } llegó a su límite
+verdict-near-limit-detail = Está a { $temperature }{ $spot ->
+    [hotspot] {" "}en su punto más caliente
+    [memory] {" "}en su memoria
+   *[main] {""}
+}, y su fabricante admite hasta { $limit }.
+verdict-hottest = Lo más caliente: { $part }, { $temperature }{ $spot ->
+    [hotspot] {" "}en su punto más caliente
+    [memory] {" "}en su memoria
+   *[main] {""}
+}
+verdict-no-readings = Ninguna de estas partes informa su temperatura
+
+map-title = Despiece
+map-note = Sin escala. Línea cortada: no se mide.
+map-parts = Partes
+map-hint = Señala una parte para ver entre qué temperaturas estuvo.
+map-limit = límite { $limit }
+
+part-ssd = SSD
+part-disk = Disco
+part-disks = Discos
+part-wifi = Placa Wi-Fi
+part-memory = Memoria RAM
+part-board = Placa madre y ventiladores
+part-near-limit = Cerca de su límite ({ $limit })
+part-hotspot = Más caliente { $temperature }
+part-memory-spot = Memoria { $temperature }
+part-no-sensor = No informa su temperatura
+part-no-driver = Falta cargar su driver: mira cómo
+part-asleep = Dormida para ahorrar energía
+part-not-now = Se mide al abrir «Sensores»
+
 this-computer = Este equipo
 system = Sistema operativo
 kernel = Kernel
 
 advice-title = Para revisar
-advice-none = Nada para revisar por ahora.
 advice-profile-off = La memoria no está usando su perfil { $profile }
-advice-profile-off-detail = Funciona a { $current } MT/s, pero está preparada para { $rated } MT/s. El perfil se activa en la BIOS (en algunas placas madre se llama DOCP o EXPO).
+advice-profile-off-detail = Funciona a { $current } MT/s, pero está preparada para { $rated } MT/s. El perfil se activa en la BIOS, donde puede llamarse XMP, DOCP o EXPO.
 advice-below-profile = La memoria funciona por debajo de su perfil { $profile }
 advice-below-profile-detail = Funciona a { $current } MT/s, pero está preparada para { $rated } MT/s. Puede que el procesador o la placa madre no admitan más, o que la BIOS la haya bajado.
 advice-unlisted-module = Puede haber un módulo de memoria que no funciona
@@ -92,6 +142,16 @@ cpu-codename = Nombre en clave
 cpu-process = Fabricación
 cpu-socket = Zócalo
 cpu-cores = Núcleos
+cpu-count = { $cores ->
+    [one] 1 núcleo
+   *[other] { $cores } núcleos
+}, { $threads ->
+    [one] 1 hilo
+   *[other] { $threads } hilos
+}
+cpu-chip = Chip
+cpu-tiles-note = Cada cuadro es un núcleo, con su frecuencia en MHz si entra, y cada barra, el uso de uno de sus hilos.
+cpu-chip-note = El color es la temperatura del chip entero.
 cpu-threads = Hilos
 cpu-tdp = TDP
 cpu-clock = Frecuencia (núcleo más rápido)
@@ -115,12 +175,13 @@ cpu-extended-model = Modelo extendido
 cpu-microcode = Microcódigo
 cpu-instructions = Instrucciones
 cpu-supported = Admite
-cpu-cores-title = Uso de cada hilo y frecuencia de cada núcleo
 cpu-core = Núcleo { $number }
 cpu-core-kind = Núcleo { $number } { $kind }
 
 ## Placa madre
 
+board-plan = Plano
+board-note = Es un esquema de una placa madre común: la tuya puede tener las cosas en otro lugar.
 board-version = Revisión
 board-chipset = Chipset
 board-chipset-device = Dispositivo del chipset
@@ -128,8 +189,8 @@ board-host-bridge = Puente del procesador
 board-graphics-port = Conexión de la placa de video
 bios-date = Fecha
 
-link-system = Admite la placa madre
-link-card = Admite la placa de video
+link-system = Máximo del equipo
+link-card = Máximo de la placa de video
 link-now = En uso ahora
 link-note = En reposo la conexión baja de velocidad para ahorrar energía: sube sola cuando la placa tiene trabajo.
 
@@ -150,7 +211,13 @@ memory-available = Disponible
 memory-cached = Caché
 memory-total = Total
 memory-swap = Swap
-memory-module = Módulo
+memory-slots-title = Ranuras
+memory-slots-hint = Elige una para ver su módulo
+memory-channel = Canal { $channel }
+memory-unlisted = Módulo en { $address }
+memory-not-counted = La BIOS no lo cuenta
+memory-speed-mark = La marca es la velocidad en uso: { $speed } MT/s.
+memory-slot = Ranura
 memory-empty = Vacía
 memory-each-part = Cada parte soldada
 memory-part-number = Número de parte
@@ -164,7 +231,7 @@ memory-speeds = Lo que admite el módulo
 memory-speeds-note = Los números son CL-tRCD-tRP-tRAS-tRC. Es lo que el módulo dice que puede hacer, no lo que está usando ahora.
 memory-spd-pending = Leyendo el chip del módulo…
 memory-spd-missing = El sistema no da los datos de fábrica de esta memoria, así que no se conocen sus tiempos.
-memory-spd-failed = No se pudo leer el chip del módulo sin errores.
+memory-spd-failed = No se pudo leer el chip del módulo sin errores. Si sigue pasando, prueba apagar el equipo y volver a encenderlo.
 memory-read-again = Leer de nuevo
 memory-unlisted-note = Este módulo responde, pero la BIOS no lo cuenta. Mira «Para revisar» en el resumen.
 
@@ -176,7 +243,9 @@ channels-uneven = Doble canal en { $dual } y uno solo en { $single }
 ## Placa de video
 
 gpu-none = No se encontró ninguna placa de video.
+gpu-board = Placa sin disipador
 gpu-chip = Chip
+gpu-chip-limit = Límite del chip
 gpu-shaders = Unidades de sombreado
 gpu-board-maker = Fabricante de la placa
 gpu-device-id = Identificador PCI
@@ -210,6 +279,8 @@ limit-settings = Un límite configurado
 
 sensors-since = Mínimos y máximos desde hace { $time }
 sensors-reset = Reiniciar
+sensors-no-temperatures = Este equipo no informa ninguna temperatura.
+sensors-ruler-note = La barra va del mínimo al máximo, la raya es el promedio y el punto es ahora. Lo rayado pasa del límite, si el fabricante lo publica, y la flecha dice cuánto falta para llegar.
 sensors-more = Mostrar { $count } más
 sensors-less = Mostrar menos
 column-sensor = Sensor
@@ -229,13 +300,12 @@ sensor-decoder = Decodificador de video
 sensor-voltage = Voltaje
 sensor-fan = Ventilador
 sensor-current = Corriente
-chip-wifi = Placa Wi-Fi
 chip-board = Placa madre ({ $name })
 
 missing-title = No disponible, y por qué
 missing-cpu-power = Consumo de la CPU
 missing-cpu-power-detail = Linux solo deja que lo lea el administrador.
 missing-fans = Ventiladores y voltajes de la placa madre
-missing-fans-detail = Esta placa madre tiene un chip de sensores, pero su driver no está cargado. Puedes probarlo con este comando; dura hasta que reinicies.
+missing-fans-detail = Esta placa madre tiene un chip de sensores, pero su driver no está cargado. Puedes probarlo con este comando; dura hasta que reinicies el equipo.
 missing-disks = Temperatura de los discos SATA
-missing-disks-detail = El driver que la lee no está cargado. Puedes probarlo con este comando; dura hasta que reinicies. Algunos discos mecánicos no entran en reposo mientras se miden.
+missing-disks-detail = El driver que la lee no está cargado. Puedes probarlo con este comando; dura hasta que reinicies el equipo. Algunos discos mecánicos no entran en reposo mientras se miden.

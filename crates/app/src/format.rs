@@ -8,6 +8,7 @@ use cpuw_gpu::Link;
 use cpuw_memory::Channels;
 use cpuw_memory::spd::ProfileKind;
 use cpuw_sensors::{Quantity, Track};
+use std::time::Duration;
 
 /// Lo que se muestra mientras no hay un valor. Nunca un cero: parecería una medición.
 pub const NOTHING: &str = "—";
@@ -20,11 +21,34 @@ pub struct Units {
 
 impl Units {
     pub fn temperature(self, celsius: f64) -> String {
-        if self.fahrenheit {
-            format!("{:.0} °F", celsius * 1.8 + 32.0)
+        format!("{:.0} {}", self.degrees(celsius), self.degree_name())
+    }
+
+    /// Los grados que se escriben, ya redondeados. Todas las cuentas entre temperaturas salen de acá, para
+    /// que coincidan con lo que se ve en pantalla.
+    fn degrees(self, celsius: f64) -> f64 {
+        let degrees = if self.fahrenheit {
+            celsius * 1.8 + 32.0
         } else {
-            format!("{celsius:.0} °C")
-        }
+            celsius
+        };
+        degrees.round()
+    }
+
+    fn degree_name(self) -> &'static str {
+        if self.fahrenheit { "°F" } else { "°C" }
+    }
+
+    /// Si una temperatura llegó a su límite. También cuando las dos se escriben igual: al lado de
+    /// «95 °C» no puede decir que falta para llegar a 95 °C.
+    pub fn is_at_limit(self, celsius: f64, limit: f64) -> bool {
+        self.degrees(celsius) >= self.degrees(limit)
+    }
+
+    /// Cuántos grados hay entre dos temperaturas.
+    pub fn difference(self, from: f64, to: f64) -> String {
+        let difference = self.degrees(to) - self.degrees(from);
+        format!("{difference:.0} {}", self.degree_name())
     }
 
     pub fn show(self, quantity: Quantity, value: f64) -> String {
@@ -41,19 +65,44 @@ impl Units {
     }
 
     pub fn show_or_nothing(self, quantity: Quantity, value: Option<f64>) -> String {
-        value.map_or_else(|| NOTHING.into(), |value| self.show(quantity, value))
+        or_nothing(value, |value| self.show(quantity, value))
     }
 
-    /// Las cuatro columnas de la tabla de sensores: el valor, el mínimo, el máximo y el promedio.
+    /// Entre qué temperaturas estuvo un sensor: `Mín. 40 °C · promedio 52 °C · máx. 71 °C`.
+    pub fn range(self, track: &Track) -> String {
+        fl!(
+            "range",
+            min = self.temperature(track.min),
+            average = self.temperature(track.average()),
+            max = self.temperature(track.max)
+        )
+    }
+
+    /// Las cuatro columnas de la tabla de sensores: el valor, el mínimo, el promedio y el máximo.
     pub fn columns(self, track: &Track) -> [String; 4] {
         let show = |value| self.show(track.quantity, value);
         [
             self.show_or_nothing(track.quantity, track.now),
             show(track.min),
-            show(track.max),
             show(track.average()),
+            show(track.max),
         ]
     }
+}
+
+/// Los títulos de [`Units::columns`], en el mismo orden.
+pub fn column_titles() -> [String; 4] {
+    [
+        fl!("column-value"),
+        fl!("column-min"),
+        fl!("column-average"),
+        fl!("column-max"),
+    ]
+}
+
+/// Un valor escrito con `show`, o una raya si no se sabe.
+pub fn or_nothing(value: Option<f64>, show: impl Fn(f64) -> String) -> String {
+    value.map_or_else(|| NOTHING.into(), show)
 }
 
 /// Un número con decimales, con coma o punto según el idioma.
@@ -96,11 +145,24 @@ pub fn size(bytes: f64) -> String {
     format!("{} {}", short_decimal(value), UNITS[unit])
 }
 
+/// `14,1 GB de 24 GB`
+pub fn amount(used: f64, total: f64) -> String {
+    fl!("amount-of", used = size(used), total = size(total))
+}
+
 /// `PCIe 4.0 x16`
 pub fn link(link: Link) -> String {
     match link.generation() {
         Some(generation) => format!("PCIe {generation}.0 x{}", link.width),
         None => format!("PCIe x{}", link.width),
+    }
+}
+
+/// Cuánto tiempo muestra un gráfico: `último minuto`.
+pub fn last(time: Duration) -> String {
+    match time.as_secs() {
+        seconds @ 0..60 => fl!("last-seconds", seconds = seconds),
+        seconds => fl!("last-minutes", minutes = (seconds / 60)),
     }
 }
 
@@ -172,6 +234,34 @@ mod tests {
         }
         let _language = test_language("en");
         assert_eq!(date(day), "2021-03-20");
+    }
+
+    #[test]
+    fn a_difference_matches_the_two_temperatures_shown() {
+        let celsius = Units::default();
+        assert_eq!(celsius.temperature(64.4), "64 °C");
+        assert_eq!(celsius.difference(64.4, 95.0), "31 °C");
+        assert_eq!(celsius.temperature(64.5), "65 °C");
+        assert_eq!(celsius.difference(64.5, 95.0), "30 °C");
+        let fahrenheit = Units { fahrenheit: true };
+        assert_eq!(fahrenheit.difference(64.4, 95.0), "55 °F");
+    }
+
+    #[test]
+    fn two_temperatures_that_look_the_same_are_the_same() {
+        let celsius = Units::default();
+        assert!(celsius.is_at_limit(94.5, 95.0));
+        assert!(!celsius.is_at_limit(94.4, 95.0));
+        // En Fahrenheit son 202 y 203: todavía falta.
+        assert!(!Units { fahrenheit: true }.is_at_limit(94.6, 95.0));
+    }
+
+    #[test]
+    fn a_chart_says_how_long_it_is() {
+        let _language = test_language("es");
+        assert_eq!(last(Duration::from_secs(30)), "Últimos 30 segundos");
+        assert_eq!(last(Duration::from_secs(60)), "Último minuto");
+        assert!(last(Duration::from_secs(300)).ends_with("minutos"));
     }
 
     #[test]

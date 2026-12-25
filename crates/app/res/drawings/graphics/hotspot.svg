@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+<!-- La línea con su estante -->
+<circle cx="246.5" cy="137.5" r="10" fill="#000000"/>
+<path d="M246.5 137.5V40.5H392.5" fill="none" stroke="#f2f2f2"/>
+<!-- El punto -->
+<circle cx="246.5" cy="137.5" r="7.6" fill="#ff0000" stroke="#f2f2f2" stroke-width="2" stroke-dasharray="5 3"/>
+</svg>

@@ -23,6 +23,8 @@
       para el escritorio COSMIC y no necesita permiso de administrador.
     </p>
     <ul>
+      <li>A temperature map: a drawing of the computer with each part in the color of its temperature</li>
+      <li xml:lang="es">Un mapa de temperaturas: un dibujo del equipo con cada parte del color de sus grados</li>
       <li>Processor: model, code name, caches, instructions, and the clock and usage of each core</li>
       <li xml:lang="es">Procesador: modelo, nombre en clave, cachés, instrucciones, y la frecuencia y el uso de cada núcleo</li>
       <li>Memory: what each module is and which speeds and XMP or EXPO profiles it supports</li>
@@ -53,6 +55,12 @@
 
   <!-- Cada versión nueva agrega su <release> arriba de la anterior. -->
   <releases>
+    <release version="0.2.0" date="2026-12-24" type="development">
+      <description>
+        <p>A temperature map of the computer, drawings of each part and charts of the last minute. The pages look like engineering drawings in the colors of the theme, and they are now tabs in the title bar. In a wide window each page has several columns. The text is readable in windows with the glass effect. New icon.</p>
+        <p xml:lang="es">Un mapa de temperaturas del equipo, dibujos de cada parte y gráficos del último minuto. Las páginas parecen planos de ingeniería con los colores del tema, y ahora son pestañas en la barra de título. En una ventana ancha, cada página tiene varias columnas. El texto se lee en las ventanas con efecto de vidrio. Ícono nuevo.</p>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-12-24" type="development">
       <description>
         <p>The first version: summary, CPU, motherboard, memory, graphics card and sensors.</p>

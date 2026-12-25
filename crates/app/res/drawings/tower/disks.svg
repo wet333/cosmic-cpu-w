@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 95">
+<g stroke-linejoin="round">
+<!-- Ejes hasta la caja -->
+<path d="M10.1 39.6L10.1 67.6" fill="none" stroke="#6b6b6b" stroke-width="0.9" stroke-dasharray="10 3 2 3"/>
+<path d="M77.1 64L77.1 92" fill="none" stroke="#6b6b6b" stroke-width="0.9" stroke-dasharray="10 3 2 3"/>
+<!-- Cuerpo del disco -->
+<path d="M32 2.9L109.2 31L79.4 53.1L2.2 25Z" fill="#db0000"/>
+<path d="M2.2 39.9L79.4 68L79.4 53.1L2.2 25Z" fill="#9e0000"/>
+<path d="M109.2 45.8L79.4 68L79.4 53.1L109.2 31Z" fill="#700000"/>
+<path d="M32 2.9L109.2 31L109.2 45.8L79.4 68L2.2 39.9L2.2 25Z" fill="none" stroke="#f2f2f2" stroke-width="1.7" stroke-dasharray="5 3"/>
+<path d="M79.4 53.1L2.2 25M79.4 53.1L109.2 31M79.4 53.1L79.4 68" fill="none" stroke="#f2f2f2" stroke-width="1.1"/>
+<!-- Plato y brazo -->
+<path d="M64.8 31.3C58.2 36.3 45 37.5 35.5 34C26 30.5 23.6 23.7 30.3 18.8C37 13.8 50.1 12.6 59.7 16.1C69.2 19.5 71.5 26.4 64.8 31.3Z" fill="#660000" stroke="#f2f2f2" stroke-width="0.9"/>
+<path d="M52.7 26.9C50.7 28.3 46.8 28.7 44 27.7C41.2 26.7 40.5 24.7 42.5 23.2C44.5 21.7 48.3 21.4 51.1 22.4C53.9 23.4 54.6 25.4 52.7 26.9Z" fill="#db0000" stroke="#f2f2f2" stroke-width="0.9"/>
+<path d="M75.6 44.7L58 29.6" fill="none" stroke="#f2f2f2" stroke-width="2.2"/>
+<path d="M79.7 46.2C78.1 47.3 75 47.6 72.8 46.8C70.5 46 70 44.4 71.5 43.2C73.1 42 76.2 41.8 78.5 42.6C80.7 43.4 81.2 45 79.7 46.2Z" fill="#660000" stroke="#f2f2f2" stroke-width="0.9"/>
+</g>
+</svg>

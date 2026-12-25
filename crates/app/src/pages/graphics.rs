@@ -1,28 +1,15 @@
 //! «Placa de video»: qué placa es, cómo está conectada y cómo está trabajando.
 
-use crate::app::Message;
-use crate::fl;
-use crate::format::{self, Units, decimal, megahertz, percent, size};
-use crate::live::ids;
-use crate::machine::Machine;
-use crate::pages::activity;
-use crate::sheet::Section;
-use crate::ui;
-use cosmic::widget::segmented_button::SingleSelectModel;
-use cosmic::widget::{self, column, text};
-use cosmic::{Element, theme};
-use cpuw_gpu::{Gpu, Limit, ResizableBar, Sample, Status};
+mod view;
 
-/// Las pestañas: una por placa de video.
-pub fn tabs(gpus: &[Gpu]) -> SingleSelectModel {
-    let mut model = SingleSelectModel::default();
-    for (index, gpu) in gpus.iter().enumerate() {
-        model.insert().text(gpu.name.clone()).data(index);
-    }
-    let main = gpus.iter().position(|gpu| gpu.primary).unwrap_or(0);
-    model.activate_position(main as u16);
-    model
-}
+use crate::fl;
+use crate::format::{self, Units, amount, decimal, megahertz, percent, size};
+use crate::machine::Machine;
+use crate::sheet::Section;
+use cpuw_gpu::{Gpu, Limit, ResizableBar, Sample, Status};
+use cpuw_sensors::Quantity;
+
+pub use view::{tabs, view};
 
 pub fn sections(machine: &Machine, units: Units) -> Vec<Section> {
     let gpus = &machine.hardware.gpus;
@@ -120,7 +107,6 @@ fn now(gpu: &Gpu, sample: &Sample, units: Units) -> Section {
     };
     let celsius = |value: Option<f64>| value.map(|value| units.temperature(value));
     let watts = |value: Option<f64>| value.map(|value| format!("{} W", decimal(value, 0)));
-    let bytes = |value: Option<f64>| value.map(size);
     section
         .maybe(
             fl!("gpu-core-clock"),
@@ -131,13 +117,7 @@ fn now(gpu: &Gpu, sample: &Sample, units: Units) -> Section {
             clock(sample.memory_clock, details.max_memory_clock),
         )
         .maybe(fl!("usage"), sample.usage.map(percent))
-        .maybe(
-            fl!("gpu-memory-used"),
-            with_max(
-                bytes(sample.memory_used),
-                bytes(details.memory.map(|bytes| bytes as f64)),
-            ),
-        )
+        .maybe(fl!("gpu-memory-used"), memory_text(gpu, sample))
         .maybe(
             fl!("temperature"),
             with_max(
@@ -158,7 +138,7 @@ fn now(gpu: &Gpu, sample: &Sample, units: Units) -> Section {
             fl!("sensor-voltage"),
             sample
                 .voltage
-                .map(|volts| format!("{} V", decimal(volts, 3))),
+                .map(|volts| units.show(Quantity::Voltage, volts)),
         )
         .maybe(fl!("sensor-fan"), sample.fan.map(percent))
         .maybe(
@@ -168,12 +148,21 @@ fn now(gpu: &Gpu, sample: &Sample, units: Units) -> Section {
         .maybe(fl!("gpu-limit"), sample.limit.map(limit_text))
 }
 
-/// `1935 MHz (máx. 2130 MHz)`
+/// `1935 MHz (límite 2130 MHz)`
 fn with_max(now: Option<String>, max: Option<String>) -> Option<String> {
     let now = now?;
     Some(match max {
         Some(max) => fl!("with-max", now = now, max = max),
         None => now,
+    })
+}
+
+/// `3,2 GB de 24 GB`
+fn memory_text(gpu: &Gpu, sample: &Sample) -> Option<String> {
+    let used = sample.memory_used?;
+    Some(match gpu.details.memory {
+        Some(total) => amount(used, total as f64),
+        None => size(used),
     })
 }
 
@@ -186,33 +175,4 @@ fn limit_text(limit: Limit) -> String {
         Limit::Hardware => fl!("limit-hardware"),
         Limit::Settings => fl!("limit-settings"),
     }
-}
-
-pub fn view<'a>(
-    machine: &'a Machine,
-    units: Units,
-    tabs: &'a SingleSelectModel,
-    width: f32,
-) -> Element<'a, Message> {
-    let gpus = &machine.hardware.gpus;
-    let selected = tabs.active_data::<usize>().copied().unwrap_or(0);
-    let Some(gpu) = gpus.get(selected) else {
-        return text::body(fl!("gpu-none")).into();
-    };
-    let mut page = column![].spacing(theme::spacing().space_m);
-    if gpus.len() > 1 {
-        page = page.push(widget::tab_bar::horizontal(tabs).on_activate(Message::SelectGpu));
-    }
-    // Una placa sin sensores no necesita un gráfico vacío.
-    let temperature = ids::gpu_temperature(&gpu.address);
-    if machine.track(&temperature).is_some() {
-        let usage = ids::gpu_usage(&gpu.address);
-        page = page.push(activity(machine, &usage, &temperature, units, width));
-    }
-    page.extend(
-        gpu_sections(machine, gpu, units)
-            .into_iter()
-            .map(ui::section),
-    )
-    .into()
 }

@@ -8,13 +8,26 @@ use crate::hardware::Hardware;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Advice {
+    pub level: Level,
     pub title: String,
     pub detail: String,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Level {
+    /// Algo puede estar fallando.
+    Problem,
+    /// Todo funciona, pero podría ir más rápido.
+    Tip,
+}
+
 impl Advice {
     fn new(title: String, detail: String) -> Self {
-        Self { title, detail }
+        Self {
+            level: Level::Tip,
+            title,
+            detail,
+        }
     }
 }
 
@@ -51,14 +64,15 @@ fn about_memory(finding: cpuw_memory::Finding) -> Advice {
                 rated = rated.to_string()
             ),
         ),
-        Finding::UnlistedModule { address, size_mib } => Advice::new(
-            fl!("advice-unlisted-module"),
-            fl!(
+        Finding::UnlistedModule { address, size_mib } => Advice {
+            level: Level::Problem,
+            title: fl!("advice-unlisted-module"),
+            detail: fl!(
                 "advice-unlisted-module-detail",
                 size = format::size(f64::from(size_mib) * 1024.0 * 1024.0),
                 address = format!("{address:#04x}")
             ),
-        ),
+        },
         Finding::Channels(channels) => Advice::new(
             fl!("advice-channels"),
             fl!("advice-channels-detail", channels = channels_text(channels)),

@@ -28,6 +28,7 @@ fn the_board_is_complete() {
                 day: 20,
             }),
         },
+        is_portable: false,
     };
     assert_eq!(read(root()), expected);
 }

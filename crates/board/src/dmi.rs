@@ -66,6 +66,15 @@ pub fn bios(root: &Path) -> Bios {
     }
 }
 
+/// Los tipos de gabinete que se llevan de un lado a otro, según la norma SMBIOS (tabla 17): portátil,
+/// laptop, notebook, de mano, sub notebook, tablet, convertible y desmontable.
+const PORTABLE: [u8; 8] = [8, 9, 10, 11, 14, 30, 31, 32];
+
+pub fn is_portable(root: &Path) -> bool {
+    let chassis = cpuw_sysfs::number(root.join(FOLDER).join("chassis_type"));
+    chassis.is_some_and(|chassis: u8| PORTABLE.contains(&chassis))
+}
+
 /// `03/20/2021`: primero el mes, en todos los países.
 fn parse_date(text: &str) -> Option<Date> {
     let mut parts = text.split('/');
@@ -80,6 +89,21 @@ fn parse_date(text: &str) -> Option<Date> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_laptop_is_portable_and_a_tower_is_not() {
+        let root = std::env::temp_dir().join(format!("cpuw-board-{}", std::process::id()));
+        std::fs::create_dir_all(root.join(FOLDER)).unwrap();
+        let is_portable_with = |chassis: &str| {
+            std::fs::write(root.join(FOLDER).join("chassis_type"), chassis).unwrap();
+            is_portable(&root)
+        };
+        let found = [is_portable_with("10"), is_portable_with("3")];
+        std::fs::remove_dir_all(&root).unwrap();
+        assert_eq!(found, [true, false]);
+        // Sin ese dato no se supone nada.
+        assert!(!is_portable(&root));
+    }
 
     fn some(maker: &str, model: &str) -> (Option<String>, Option<String>) {
         (Some(maker.to_string()), Some(model.to_string()))

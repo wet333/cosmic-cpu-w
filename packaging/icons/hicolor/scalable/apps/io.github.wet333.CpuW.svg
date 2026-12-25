@@ -1,25 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <!-- El ícono de CPU-W: un procesador visto desde arriba, con una «W» que también es una medición. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- El ícono de CPU-W: un procesador visto desde arriba, con el mapa de temperaturas de la app y la «W». -->
   <defs>
-    <linearGradient id="chip" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3b4a63"/>
-      <stop offset="1" stop-color="#1c2434"/>
-    </linearGradient>
-    <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#63d0df"/>
-      <stop offset="1" stop-color="#7ee8a8"/>
-    </linearGradient>
+    <clipPath id="pantalla"><rect x="43" y="43" width="170" height="170" rx="18"/></clipPath>
   </defs>
-  <!-- Las patas, cuatro por lado. -->
-  <g stroke="#c9a24a" stroke-width="6" stroke-linecap="round">
-    <path d="M37 9V24M55 9V24M73 9V24M91 9V24"/>
-    <path d="M37 104V119M55 104V119M73 104V119M91 104V119"/>
-    <path d="M9 37H24M9 55H24M9 73H24M9 91H24"/>
-    <path d="M104 37H119M104 55H119M104 73H119M104 91H119"/>
+  <!-- Los pines, tres por lado: cada barra cruza el chip y asoma en las dos puntas. -->
+  <g id="pines" fill="#767c93">
+    <rect x="68" y="16" width="24" height="224" rx="4"/>
+    <rect x="116" y="16" width="24" height="224" rx="4"/>
+    <rect x="164" y="16" width="24" height="224" rx="4"/>
+    <rect x="16" y="68" width="224" height="24" rx="4"/>
+    <rect x="16" y="116" width="224" height="24" rx="4"/>
+    <rect x="16" y="164" width="224" height="24" rx="4"/>
   </g>
-  <rect x="18" y="18" width="92" height="92" rx="14" fill="url(#chip)"/>
-  <rect x="19.5" y="19.5" width="89" height="89" rx="12.5" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3"/>
-  <!-- La marca de la esquina que tienen los procesadores para saber de qué lado van. -->
-  <path d="M30 30H40L30 40Z" fill="#c9a24a"/>
-  <path d="M33 50L47 85L64 53L81 85L95 44" fill="none" stroke="url(#pulse)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- El canto asoma apenas por debajo de la cara: es lo que le da relieve sin usar degradados. -->
+  <rect id="canto" x="32" y="152" width="192" height="76" rx="36" fill="#555a70"/>
+  <rect id="cara" x="32" y="32" width="192" height="188" rx="36" fill="#959bb1"/>
+  <rect id="junta" x="48" y="48" width="160" height="160" rx="20" fill="#131627"/>
+  <g id="mapa" transform="translate(13.568 13.568) scale(.894)">
+    <!-- De la más fría a la más caliente, cada una encima de la anterior. -->
+    <g id="zonas" clip-path="url(#pantalla)">
+      <path d="M40 40H216V216H40Z" fill="#3b7bd6"/>
+      <path d="M40 126C58 128 64 146 76 160S100 185 118 188 148 200 152 216H216V40H40Z" fill="#1fa3d0"/>
+      <path d="M66 40C58 68 66 98 84 122S106 144 120 140 140 140 156 154 196 168 216 188V40Z" fill="#4cc79a"/>
+      <path d="M102 40C94 64 102 84 120 98S140 136 158 142 198 142 216 154V40Z" fill="#fdcb48"/>
+      <path d="M148 40C144 62 152 76 170 84S204 92 216 110V40Z" fill="#f7600d"/>
+    </g>
+    <path id="w" d="M58 77H79L102 149L118 99H138L154 149L177 77H198L170 183H146L128 128L110 183H86Z" fill="#131627" stroke="#131627" stroke-width="6" stroke-linejoin="round"/>
+  </g>
 </svg>

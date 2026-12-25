@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72">
+<!-- La misma ranura vacía, con las trabas abiertas. Se ve a 170 px de ancho: 1.9 es un píxel -->
+<!-- El módulo que falta: siempre a rayas -->
+<path d="M32.9 50.6V2.8H287.1V50.6" fill="none" stroke="#808080" stroke-width="1.9" stroke-dasharray="7.3 3.7 7.3 3.8"/>
+<!-- Trabas -->
+<path d="M20 62.5L8.4 30.6L2.9 26.6L13.5 22.7L15.5 28L22.6 25.5L24.5 30.8L17.4 33.4L27.1 59.9ZM300 62.5L311.6 30.6L317.1 26.6L306.5 22.7L304.5 28L297.4 25.5L295.5 30.8L302.6 33.4L292.9 59.9Z" fill="#333333" stroke="#b8b8b8" stroke-width="1.9" stroke-linejoin="round"/>
+<!-- Ranura -->
+<path d="M10.4 57.4H309.6V70.6H10.4Z" fill="#141414" stroke="#b8b8b8" stroke-width="1.9"/>
+<path d="M32 64H288" fill="none" stroke="#6b6b6b" stroke-width="1.9"/>
+</svg>

@@ -1,35 +1,24 @@
 //! «Memoria»: cuánta hay y cuánta se usa, y qué dice cada módulo de sí mismo.
 
-use crate::app::Message;
+mod slots;
+mod view;
+
 use crate::fl;
-use crate::format::{channels_text, decimal, percent, profile_name, size};
-use crate::live::ids;
+use crate::format::{amount, channels_text, decimal, profile_name, size};
 use crate::machine::Machine;
 use crate::sheet::Section;
-use crate::ui;
-use cosmic::widget::segmented_button::SingleSelectModel;
-use cosmic::widget::{self, column};
-use cosmic::{Element, theme};
 use cpuw_memory::spd::{self, Timings};
 use cpuw_memory::{Channels, Memory, Module, Slot, Spd, Unlisted, Usage};
+
+pub use view::view;
 
 /// Cuántas velocidades estándar se muestran, empezando por la más rápida. Un módulo trae hasta diez.
 const JEDEC_ROWS: usize = 4;
 
-/// Las pestañas: una por ranura, y una por cada módulo que la BIOS no informa.
-pub fn tabs(memory: &Memory) -> SingleSelectModel {
-    let mut model = SingleSelectModel::default();
-    let shown = shown_slots(memory);
-    for (index, slot) in &shown {
-        model.insert().text(slot_name(memory, slot)).data(*index);
-    }
-    for (index, unlisted) in memory.unlisted.iter().enumerate() {
-        let name = unlisted_name(unlisted);
-        model.insert().text(name).data(memory.slots.len() + index);
-    }
-    let first_used = shown.iter().position(|(_, slot)| slot.module.is_some());
-    model.activate_position(first_used.unwrap_or(0) as u16);
-    model
+/// La ranura que se muestra al abrir la página: la primera que tenga algo.
+pub fn first_used(memory: &Memory) -> usize {
+    let is_used = |slot: &Slot| slot.module.is_some();
+    memory.slots.iter().position(is_used).unwrap_or(0)
 }
 
 /// Las ranuras, con su número. De la memoria soldada alcanza con una parte: son todas iguales.
@@ -49,27 +38,49 @@ fn slot_name(memory: &Memory, slot: &Slot) -> String {
     }
 }
 
-fn unlisted_name(unlisted: &Unlisted) -> String {
-    format!("SPD {:#04x}", unlisted.address)
+/// `24 GB DDR4-2400 · Doble canal`
+pub fn memory_text(machine: &Machine) -> String {
+    let memory = &machine.hardware.memory;
+    if memory.installed() == 0 {
+        // La BIOS no dice qué módulos hay, como en una máquina virtual.
+        let total = machine.sample.memory.map(|usage| usage.total as f64);
+        return total.map_or_else(|| fl!("unknown"), size);
+    }
+    let size = size(memory.installed() as f64);
+    let name = match (memory.kind(), memory.speed()) {
+        (Some(kind), Some(speed)) => format!("{size} {kind}-{speed}"),
+        (Some(kind), None) => format!("{size} {kind}"),
+        (None, _) => size,
+    };
+    match memory.channels() {
+        Channels::Unknown => name,
+        channels => format!("{name} · {}", channels_text(channels)),
+    }
 }
 
+/// Un módulo que la BIOS no cuenta. Su número sigue después del de la última ranura.
+fn unlisted(memory: &Memory, index: usize) -> Option<&Unlisted> {
+    memory.unlisted.get(index.checked_sub(memory.slots.len())?)
+}
+
+fn unlisted_name(unlisted: &Unlisted) -> String {
+    let address = format!("{:#04x}", unlisted.address);
+    fl!("memory-unlisted", address = address)
+}
+
+/// Las fichas del informe. La ventana dibuja solo la del módulo elegido y la de la memoria instalada: el
+/// uso y las velocidades los muestra con barras, en `memory/view.rs`.
 pub fn sections(machine: &Machine) -> Vec<Section> {
     let memory = &machine.hardware.memory;
     let slots = shown_slots(memory).into_iter().map(|(index, _)| index);
-    let unlisted = (0..memory.unlisted.len()).map(|index| memory.slots.len() + index);
-    let mut sections = general(machine);
-    sections.extend(
-        slots
-            .chain(unlisted)
-            .flat_map(|index| slot_sections(memory, index)),
-    );
-    sections
-}
-
-/// Las fichas que no dependen de la ranura elegida.
-fn general(machine: &Machine) -> Vec<Section> {
-    let mut sections = vec![installed(&machine.hardware.memory)];
+    let first_unlisted = memory.slots.len();
+    let unlisted = first_unlisted..first_unlisted + memory.unlisted.len();
+    let modules = slots
+        .chain(unlisted)
+        .flat_map(|index| slot_sections(memory, index));
+    let mut sections = vec![installed(memory)];
     sections.extend(machine.sample.memory.map(now));
+    sections.extend(modules);
     sections
 }
 
@@ -118,11 +129,7 @@ fn installed(memory: &Memory) -> Section {
 }
 
 fn now(usage: Usage) -> Section {
-    let swap = fl!(
-        "amount-of",
-        used = size(usage.swap_used as f64),
-        total = size(usage.swap_total as f64)
-    );
+    let swap = amount(usage.swap_used as f64, usage.swap_total as f64);
     Section::new(fl!("now"))
         .row(fl!("memory-used"), size(usage.used as f64))
         .row(fl!("memory-available"), size(usage.available as f64))
@@ -131,18 +138,17 @@ fn now(usage: Usage) -> Section {
         .maybe(fl!("memory-swap"), (usage.swap_total > 0).then_some(swap))
 }
 
-/// Las fichas de una pestaña: primero van las ranuras y después los módulos sin ranura.
+/// Las fichas de un módulo: primero van las ranuras y después los módulos sin ranura.
 fn slot_sections(memory: &Memory, index: usize) -> Vec<Section> {
     if let Some(slot) = memory.slots.get(index) {
         return match &slot.module {
             Some(module) => module_sections(slot_name(memory, slot), module),
-            None => vec![Section::new(&slot.name).row(fl!("memory-module"), fl!("memory-empty"))],
+            None => vec![Section::new(&slot.name).row(fl!("memory-slot"), fl!("memory-empty"))],
         };
     }
-    match memory.unlisted.get(index - memory.slots.len()) {
-        Some(unlisted) => unlisted_sections(unlisted),
-        None => Vec::new(),
-    }
+    unlisted(memory, index)
+        .map(unlisted_sections)
+        .unwrap_or_default()
 }
 
 fn module_sections(title: String, module: &Module) -> Vec<Section> {
@@ -188,15 +194,25 @@ fn add_spd_facts(facts: Section, spd: &spd::Module) -> Section {
 
 /// Las velocidades que admite el módulo. No son las que está usando ahora.
 fn speeds(spd: &spd::Module) -> Section {
-    let mut section = Section::new(fl!("memory-speeds")).note(fl!("memory-speeds-note"));
-    for profile in &spd.profiles {
+    let section = Section::new(fl!("memory-speeds")).note(fl!("memory-speeds-note"));
+    named_timings(spd)
+        .into_iter()
+        .fold(section, |section, (name, timings)| {
+            section.row(name, timings_text(timings))
+        })
+}
+
+/// Primero los perfiles del fabricante y después las velocidades estándar, de la más rápida a la más
+/// lenta.
+fn named_timings(spd: &spd::Module) -> Vec<(String, &Timings)> {
+    let profiles = spd.profiles.iter().map(|profile| {
         let name = format!("{} {}", profile_name(profile.kind), profile.number);
-        section = section.row(name, timings_text(&profile.timings));
-    }
-    for timings in spd.jedec.iter().rev().take(JEDEC_ROWS) {
-        section = section.row("JEDEC", timings_text(timings));
-    }
-    section
+        (name, &profile.timings)
+    });
+    let standard = spd.jedec.iter().rev().take(JEDEC_ROWS);
+    profiles
+        .chain(standard.map(|timings| ("JEDEC".to_string(), timings)))
+        .collect()
 }
 
 /// `3200 MT/s · 16-18-18-36-74 · 1,35 V`: CL, tRCD, tRP, tRAS y tRC.
@@ -210,35 +226,6 @@ fn timings_text(t: &Timings) -> String {
 
 fn yes_or_no(value: bool) -> String {
     if value { fl!("yes") } else { fl!("no") }
-}
-
-pub fn view<'a>(machine: &'a Machine, tabs: &'a SingleSelectModel) -> Element<'a, Message> {
-    let memory = &machine.hardware.memory;
-    let usage = machine.track(&ids::memory_usage());
-    let mut page = column![ui::detailed_card(fl!("usage"), usage, percent)]
-        .extend(general(machine).into_iter().map(ui::section))
-        .spacing(theme::spacing().space_m);
-    // Una abajo de la otra: los nombres de las ranuras suelen ser largos.
-    if tabs.len() > 1 {
-        page = page.push(widget::tab_bar::vertical(tabs).on_activate(Message::SelectSlot));
-    }
-    let Some(index) = tabs.active_data::<usize>().copied() else {
-        return page.into();
-    };
-    page = page.extend(slot_sections(memory, index).into_iter().map(ui::section));
-    if can_retry(memory, index) {
-        let retry = widget::button::standard(fl!("memory-read-again")).on_press(Message::ReadSpd);
-        page = page.push(retry);
-    }
-    page.into()
-}
-
-fn can_retry(memory: &Memory, index: usize) -> bool {
-    let module = memory
-        .slots
-        .get(index)
-        .and_then(|slot| slot.module.as_ref());
-    module.is_some_and(|module| module.spd == Spd::Failed)
 }
 
 #[cfg(test)]
@@ -265,7 +252,8 @@ mod tests {
     }
 
     #[test]
-    fn a_machine_without_slots_has_no_tabs() {
-        assert!(tabs(&Memory::default()).active_data::<usize>().is_none());
+    fn a_machine_without_slots_has_no_module_facts() {
+        assert_eq!(first_used(&Memory::default()), 0);
+        assert!(slot_sections(&Memory::default(), 0).is_empty());
     }
 }

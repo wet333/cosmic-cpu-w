@@ -1,16 +1,17 @@
 //! Todo lo que se sabe del equipo en este momento. Es lo que miran las páginas y el informe.
 
 use crate::hardware::Hardware;
-use crate::live::{self, Group};
+use crate::live::{self, Group, Sensor};
 use crate::sampler::Sample;
-use cpuw_sensors::{SensorId, Sensors, Track};
+use cpuw_sensors::{Quantity, SensorId, Sensors, Track};
 
 pub struct Machine {
     /// Lo que no cambia.
     pub hardware: Hardware,
     /// La última medición.
     pub sample: Sample,
-    /// Los sensores de la última medición, con su nombre y agrupados por equipo.
+    /// Los sensores de la última medición, con su nombre y agrupados por equipo. Vacío hasta que llega
+    /// la primera.
     pub groups: Vec<Group>,
     /// El mínimo, el máximo y la historia de cada uno.
     sensors: Sensors,
@@ -30,7 +31,18 @@ impl Machine {
     pub fn take(&mut self, sample: Sample) {
         self.groups = live::groups(&self.hardware, &sample);
         self.sample = sample;
+        self.sensors.next_reading();
         self.record();
+    }
+
+    /// Se vuelve a medir después de una pausa.
+    pub fn resume(&mut self) {
+        self.sensors.leave_gap();
+    }
+
+    /// Cambió cada cuánto se mide.
+    pub fn forget_history(&mut self) {
+        self.sensors.forget_history();
     }
 
     fn record(&mut self) {
@@ -48,6 +60,22 @@ impl Machine {
     /// La memoria de un sensor. `None` si nunca se pudo leer.
     pub fn track(&self, id: &SensorId) -> Option<&Track> {
         self.sensors.get(id)
+    }
+
+    /// Las temperaturas que se leyeron alguna vez. No incluye las que hay que desplegar.
+    pub fn temperatures(&self) -> impl Iterator<Item = (&Group, &Sensor, &Track)> {
+        let groups = self.groups.iter();
+        let sensors =
+            groups.flat_map(|group| group.sensors.iter().map(move |sensor| (group, sensor)));
+        sensors
+            .filter(|(_, sensor)| sensor.quantity == Quantity::Temperature)
+            .filter_map(|(group, sensor)| Some((group, sensor, self.track(&sensor.id)?)))
+    }
+
+    /// Hasta dónde puede llegar una temperatura, si el fabricante lo dice.
+    pub fn limit(&self, id: &SensorId) -> Option<f64> {
+        let mut sensors = self.groups.iter().flat_map(Group::all);
+        sensors.find(|sensor| sensor.id == *id)?.limit
     }
 
     pub fn gpu_sample(&self, address: &str) -> Option<&cpuw_gpu::Sample> {

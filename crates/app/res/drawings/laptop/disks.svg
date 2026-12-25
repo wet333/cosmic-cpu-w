@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 66">
+<g stroke-linejoin="round">
+<!-- Ranura de la base y ejes -->
+<path d="M24.9 9.8L2.1 26.7L2.1 19.3L24.9 2.4Z" fill="#000000" stroke="#6b6b6b" stroke-width="0.9"/>
+<path d="M20.6 9.3L45 18.1" fill="none" stroke="#6b6b6b" stroke-width="0.9" stroke-dasharray="10 3 2 3"/>
+<path d="M6.4 19.8L30.8 28.7" fill="none" stroke="#6b6b6b" stroke-width="0.9" stroke-dasharray="10 3 2 3"/>
+<!-- Caja -->
+<path d="M52.8 9.2L117.8 32.8L86.5 56.1L21.5 32.4Z" fill="#db0000"/>
+<path d="M21.5 39.8L86.5 63.5L86.5 56.1L21.5 32.4Z" fill="#9e0000"/>
+<path d="M117.8 40.2L86.5 63.5L86.5 56.1L117.8 32.8Z" fill="#700000"/>
+<path d="M52.8 9.2L117.8 32.8L117.8 40.2L86.5 63.5L21.5 39.8L21.5 32.4Z" fill="none" stroke="#f2f2f2" stroke-width="1.7" stroke-dasharray="5 3"/>
+<path d="M86.5 56.1L21.5 32.4M86.5 56.1L117.8 32.8M86.5 56.1L86.5 63.5" fill="none" stroke="#f2f2f2" stroke-width="0.9"/>
+<!-- Plato y brazo -->
+<path d="M81.9 37.1C74.8 42.3 60.9 43.6 50.8 39.9C40.7 36.2 38.2 29 45.3 23.7C52.4 18.5 66.3 17.2 76.4 20.9C86.5 24.6 88.9 31.8 81.9 37.1Z" fill="#660000" stroke="#f2f2f2" stroke-width="0.9"/>
+<path d="M68.7 32.2C66.7 33.7 62.8 34.1 60 33C57.2 32 56.5 30 58.5 28.5C60.5 27.1 64.3 26.7 67.1 27.8C69.9 28.8 70.6 30.8 68.7 32.2Z" fill="#db0000" stroke="#f2f2f2" stroke-width="0.9"/>
+<path d="M83.8 48L71.3 34.8" fill="none" stroke="#f2f2f2" stroke-width="2.2"/>
+<path d="M87.8 49.5C86.3 50.6 83.2 50.9 80.9 50.1C78.7 49.3 78.1 47.7 79.7 46.5C81.3 45.3 84.4 45.1 86.6 45.9C88.9 46.7 89.4 48.3 87.8 49.5Z" fill="#db0000" stroke="#f2f2f2" stroke-width="0.9"/>
+</g>
+</svg>

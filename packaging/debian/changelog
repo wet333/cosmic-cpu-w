@@ -1,3 +1,19 @@
+cpu-w (0.2.0-1) noble; urgency=medium
+
+  * Temperature map: a drawing of the computer with each part in the color of
+    its temperature.
+  * Drawings of the processor, the motherboard, the memory modules and the
+    graphics card, and charts of the last minute.
+  * The summary says if any part is close to the limit of its manufacturer.
+  * The pages are tabs in the title bar instead of a sidebar.
+  * The page moves with Page Up, Page Down, Home and End.
+  * New icon: a processor with the temperature map and the W.
+  * The pages look like engineering drawings, in the colors of the theme.
+  * In a wide window the page has several columns, up to ultra-wide monitors.
+  * The text is readable in windows with the glass effect, over any wallpaper.
+
+ -- Agustin Wet <wet.4gustin@gmail.com>  Thu, 24 Dec 2026 18:00:00 -0300
+
 cpu-w (0.1.0-1) noble; urgency=medium
 
   * First version: summary, CPU, motherboard, memory, graphics card and

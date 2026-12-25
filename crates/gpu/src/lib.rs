@@ -49,9 +49,11 @@ pub struct Gpu {
     pub driver: Option<String>,
     /// Con la que arranca el equipo. Si ninguna lo dice, la primera.
     pub primary: bool,
+    /// Está dentro del procesador: no usa ningún puerto del equipo.
+    pub is_integrated: bool,
     /// Lo mejor que admite la placa.
     pub card_link: Option<Link>,
-    /// Lo mejor que admite el puerto del equipo donde está puesta.
+    /// Lo mejor que admite el puerto del equipo donde está puesta. No se sabe mientras el puerto duerme.
     pub system_link: Option<Link>,
     pub resizable_bar: Option<ResizableBar>,
     pub details: Details,
@@ -136,6 +138,7 @@ fn read_one(root: &Path, device: &Device, names: &Names, primary: bool) -> Gpu {
         .name
         .or_else(|| text.map(|text| naming::model(text).to_string()))
         .unwrap_or_else(|| naming::unknown_model(device.vendor, &device_id));
+    let port = device.root_port(root);
     Gpu {
         address: device.address.clone(),
         name,
@@ -145,8 +148,9 @@ fn read_one(root: &Path, device: &Device, names: &Names, primary: bool) -> Gpu {
         revision: device.revision,
         driver: device.driver.clone(),
         primary,
+        is_integrated: port.is_none(),
         card_link: device.max_link(),
-        system_link: device.root_port(root).and_then(|port| port.max_link()),
+        system_link: port.and_then(|port| port.max_link()),
         resizable_bar: rebar::read(device),
         details: answer.details,
         status: answer.status,

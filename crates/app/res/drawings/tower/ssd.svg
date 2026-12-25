@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 81">
+<g stroke-linejoin="round">
+<!-- Eje hasta la ranura M.2 -->
+<path d="M131.8 3L63.5 53.7" fill="none" stroke="#6b6b6b" stroke-width="0.9" stroke-dasharray="10 3 2 3"/>
+<!-- Placa del SSD -->
+<path d="M17.8 33.8L99.1 63.4L83.4 75L2.2 45.5Z" fill="#db0000"/>
+<path d="M2.2 48.6L83.4 78.2L83.4 75L2.2 45.5Z" fill="#9e0000"/>
+<path d="M99.1 66.6L83.4 78.2L83.4 75L99.1 63.4Z" fill="#700000"/>
+<path d="M17.8 33.8L99.1 63.4L99.1 66.6L83.4 78.2L2.2 48.6L2.2 45.5Z" fill="none" stroke="#f2f2f2" stroke-width="1.7" stroke-dasharray="5 3"/>
+<path d="M83.4 75L2.2 45.5M83.4 75L99.1 63.4M83.4 75L83.4 78.2" fill="none" stroke="#f2f2f2" stroke-width="1.1"/>
+<!-- Chips -->
+<path d="M30.2 41.5L45.4 47L35.5 54.4L20.3 48.9Z" fill="#660000" stroke="#f2f2f2" stroke-width="0.9"/>
+<path d="M51.5 49.3L66.8 54.8L56.8 62.2L41.6 56.7Z" fill="#660000" stroke="#f2f2f2" stroke-width="0.9"/>
+<path d="M72.9 57L88.1 62.6L78.2 70L62.9 64.4Z" fill="#660000" stroke="#f2f2f2" stroke-width="0.9"/>
+<!-- Contactos y tornillo -->
+<path d="M17.1 35.5L23.2 37.7M15.3 36.8L21.4 39M13.6 38.1L19.7 40.3M11.9 39.3L18 41.6M10.2 40.6L16.3 42.8M8.5 41.9L14.6 44.1M6.8 43.1L12.9 45.4M5.1 44.4L11.2 46.6" fill="none" stroke="#f2f2f2" stroke-width="0.9"/>
+<path d="M89.4 68.6C88.6 69.2 86.9 69.4 85.6 68.9C84.4 68.5 84.1 67.6 85 66.9C85.8 66.3 87.5 66.1 88.8 66.6C90 67 90.3 67.9 89.4 68.6Z" fill="#000000" stroke="#f2f2f2" stroke-width="0.9"/>
+</g>
+</svg>

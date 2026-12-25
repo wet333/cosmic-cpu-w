@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 42">
+<g stroke-linejoin="round">
+<!-- Módulo -->
+<path d="M36.4 2L62.9 11.6L28.7 37L2.3 27.4Z" fill="#db0000"/>
+<path d="M2.3 30L28.7 39.6L28.7 37L2.3 27.4Z" fill="#9e0000"/>
+<path d="M62.9 14.3L28.7 39.6L28.7 37L62.9 11.6Z" fill="#700000"/>
+<path d="M36.4 2L62.9 11.6L62.9 14.3L28.7 39.6L2.3 30L2.3 27.4Z" fill="none" stroke="#f2f2f2" stroke-width="1.7" stroke-dasharray="5 3"/>
+<path d="M28.7 37L2.3 27.4M28.7 37L62.9 11.6M28.7 37L28.7 39.6" fill="none" stroke="#f2f2f2" stroke-width="0.9"/>
+<!-- Chips -->
+<path d="M39.4 5.4L51.6 9.9L45.6 14.3L33.4 9.9Z" fill="#660000" stroke="#f2f2f2" stroke-width="0.9"/>
+<path d="M31.6 11.3L43.8 15.7L37.8 20.1L25.6 15.7Z" fill="#660000" stroke="#f2f2f2" stroke-width="0.9"/>
+<path d="M23.7 17.1L35.9 21.5L30 25.9L17.8 21.5Z" fill="#660000" stroke="#f2f2f2" stroke-width="0.9"/>
+<path d="M15.9 22.9L28.1 27.3L22.1 31.8L9.9 27.3Z" fill="#660000" stroke="#f2f2f2" stroke-width="0.9"/>
+<!-- Contactos -->
+<path d="M55.6 11.4L59.7 12.8M53.2 13.2L57.2 14.7M50.7 15.1L54.7 16.5M48.2 16.9L52.2 18.4M45.7 18.8L49.7 20.2M43.2 20.6L47.3 22.1M40.7 22.5L44.8 23.9M38.2 24.3L42.3 25.8M35.7 26.2L39.8 27.6M33.2 28L37.3 29.5M30.7 29.9L34.8 31.3M28.3 31.7L32.3 33.2M25.8 33.5L29.8 35" fill="none" stroke="#f2f2f2" stroke-width="0.9"/>
+</g>
+</svg>

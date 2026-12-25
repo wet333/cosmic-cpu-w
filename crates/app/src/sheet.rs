@@ -1,9 +1,13 @@
 //! Las fichas: listas de «nombre · valor» con un título.
 //!
 //! Cada página arma sus fichas una sola vez. La ventana las dibuja ([`crate::ui`]) y el informe las
-//! escribe ([`crate::report`]), así que los dos dicen siempre lo mismo.
+//! escribe ([`crate::report`]), así que los dos dicen lo mismo.
 
 use crate::fl;
+use std::fmt::Write;
+
+/// El ancho de la columna de los nombres, en el texto.
+const LABEL: usize = 34;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Section {
@@ -54,4 +58,22 @@ impl Section {
         self.note = Some(note.into());
         self
     }
+
+    /// La ficha como texto, para el informe y para copiarla.
+    pub fn text(&self) -> String {
+        let mut text = underlined(&self.title);
+        for row in &self.rows {
+            // Escribir en un `String` no puede fallar.
+            let _ = writeln!(text, "{:LABEL$}{}", row.label, row.value);
+        }
+        if let Some(note) = &self.note {
+            let _ = writeln!(text, "({note})");
+        }
+        text
+    }
+}
+
+/// Un título con una raya abajo.
+pub fn underlined(title: &str) -> String {
+    format!("{title}\n{}\n", "-".repeat(title.chars().count()))
 }

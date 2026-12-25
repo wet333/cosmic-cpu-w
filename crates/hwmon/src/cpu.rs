@@ -13,24 +13,30 @@ const CPU_SENSORS: [(&str, &str); 7] = [
     ("k10temp", "temp1"),
     ("zenpower", "Tdie"),
     ("zenpower", "Tctl"),
-    ("coretemp", "Package id 0"),
+    // Con el número del procesador: «Package id 0».
+    ("coretemp", "Package id"),
     ("cpu_thermal", "temp1"),
 ];
 
-pub fn find(chips: &[Chip]) -> Option<(&Chip, &Sensor)> {
-    for (driver, wanted) in CPU_SENSORS {
-        for chip in chips.iter().filter(|chip| chip.name == driver) {
-            if let Some(sensor) = chip.sensors.iter().find(|s| is_called(s, wanted)) {
-                return Some((chip, sensor));
-            }
-        }
-    }
-    None
+/// Los chips que tienen el mejor de esos sensores. Son varios si el equipo tiene más de un procesador.
+pub fn find(chips: &[Chip]) -> Vec<(&Chip, &Sensor)> {
+    let all = CPU_SENSORS.iter().map(|(driver, wanted)| {
+        let chips = chips.iter().filter(|chip| chip.name == *driver);
+        let found = chips.filter_map(|chip| {
+            let sensor = chip.sensors.iter().find(|s| is_called(s, wanted))?;
+            Some((chip, sensor))
+        });
+        found.collect::<Vec<_>>()
+    });
+    all.into_iter()
+        .find(|found| !found.is_empty())
+        .unwrap_or_default()
 }
 
 /// Algunos drivers no le ponen nombre a su sensor: ahí vale el del archivo.
 fn is_called(sensor: &Sensor, wanted: &str) -> bool {
-    sensor.label.as_deref() == Some(wanted) || sensor.key == wanted
+    let label = sensor.label.as_deref().unwrap_or_default();
+    label.starts_with(wanted) || sensor.key == wanted
 }
 
 #[cfg(test)]
@@ -44,6 +50,7 @@ mod tests {
             label: label.map(str::to_string),
             kind: Kind::Temperature,
             value: Some(50.0),
+            limit: None,
         });
         Chip {
             id: name.to_string(),
@@ -54,7 +61,7 @@ mod tests {
     }
 
     fn found_label(chips: &[Chip]) -> Option<&str> {
-        find(chips)?.1.label.as_deref()
+        find(chips).first()?.1.label.as_deref()
     }
 
     #[test]
@@ -70,22 +77,35 @@ mod tests {
     fn the_wifi_card_is_never_the_processor() {
         let wifi = chip("iwlwifi_1", &[None]);
         let intel = chip("coretemp", &[Some("Package id 0"), Some("Core 0")]);
-        assert_eq!(find(std::slice::from_ref(&wifi)), None);
+        assert!(find(std::slice::from_ref(&wifi)).is_empty());
         assert_eq!(found_label(&[wifi, intel]), Some("Package id 0"));
     }
 
     #[test]
-    fn with_two_processors_the_first_one_is_used() {
-        let second = chip("coretemp", &[Some("Package id 1")]);
+    fn with_two_processors_the_hottest_one_is_used() {
         let first = chip("coretemp", &[Some("Package id 0")]);
-        assert_eq!(found_label(&[second, first]), Some("Package id 0"));
+        let mut second = chip("coretemp", &[Some("Package id 1")]);
+        second.sensors[0].value = Some(98.0);
+        let chips = [first, second];
+        let hottest = crate::cpu_temperature(&chips).unwrap();
+        assert_eq!(hottest.label.as_deref(), Some("Package id 1"));
+    }
+
+    /// El `Tctl` de un segundo chip lleva un número sumado: no es que esté más caliente.
+    #[test]
+    fn a_worse_sensor_never_wins_for_being_hotter() {
+        let mut other = chip("k10temp", &[Some("Tctl")]);
+        other.sensors[0].value = Some(80.0);
+        let chips = [chip("k10temp", &[Some("Tctl"), Some("Tdie")]), other];
+        let temperature = crate::cpu_temperature(&chips).unwrap();
+        assert_eq!(temperature.label.as_deref(), Some("Tdie"));
     }
 
     #[test]
     fn some_drivers_have_no_label() {
         let arm = [chip("cpu_thermal", &[None])];
-        assert!(find(&arm).is_some());
+        assert!(!find(&arm).is_empty());
         let before_ryzen = [chip("k10temp", &[None])];
-        assert!(find(&before_ryzen).is_some());
+        assert!(!find(&before_ryzen).is_empty());
     }
 }
