@@ -8,6 +8,7 @@ edition = "2024"
 rust-version = "1.95"
 license = "GPL-3.0-only"
 authors = ["Agustin Wet"]
+repository = "https://github.com/wet333/cosmic-cpu-w"
 # No va a crates.io: depende de libcosmic por git, que crates.io no acepta.
 publish = false
 

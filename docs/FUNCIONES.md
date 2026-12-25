@@ -76,8 +76,7 @@ La lista de lo que muestra la app y de lo que falta. Sirve para elegir qué sigu
 - **Cuánto falta para el límite**: cada temperatura se compara con la máxima que publica su fabricante, y no con un
   número inventado.
 - **«Para revisar»**: compara lo que hay con lo que podría haber. Un perfil XMP apagado, un módulo que la BIOS
-  no cuenta, canales desparejos, Resizable BAR apagado, la placa de video en una
-  ranura angosta.
+  no cuenta, canales desparejos, Resizable BAR apagado, la placa de video en una ranura angosta.
 - **«No disponible, y por qué»**: si falta un dato, dice el motivo.
 
 ## Lo que queda afuera a propósito

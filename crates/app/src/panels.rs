@@ -60,6 +60,7 @@ pub fn about() -> About {
         .comments(fl!("about-comments"))
         .license(env!("CARGO_PKG_LICENSE"))
         .license_url("https://spdx.org/licenses/GPL-3.0-only")
+        .links([(fl!("about-repository"), env!("CARGO_PKG_REPOSITORY"))])
 }
 
 impl App {

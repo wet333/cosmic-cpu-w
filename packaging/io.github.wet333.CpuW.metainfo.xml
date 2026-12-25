@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Lo valida `just lint`. Falta agregar <url> y <screenshots> cuando el repositorio sea público. -->
+<!-- Lo valida `just lint`. -->
 <component type="desktop-application">
   <id>io.github.wet333.CpuW</id>
   <metadata_license>CC0-1.0</metadata_license>
@@ -37,6 +37,33 @@
       <li xml:lang="es">Una lista de cosas para revisar, como una memoria que funciona por debajo de su velocidad</li>
     </ul>
   </description>
+
+  <url type="homepage">https://github.com/wet333/cosmic-cpu-w</url>
+  <url type="bugtracker">https://github.com/wet333/cosmic-cpu-w/issues</url>
+  <url type="vcs-browser">https://github.com/wet333/cosmic-cpu-w</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>The temperature map of the computer</caption>
+      <caption xml:lang="es">El mapa de temperaturas del equipo</caption>
+      <image>https://raw.githubusercontent.com/wet333/cosmic-cpu-w/master/docs/screenshots/summary.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The clock and usage of each core</caption>
+      <caption xml:lang="es">La frecuencia y el uso de cada núcleo</caption>
+      <image>https://raw.githubusercontent.com/wet333/cosmic-cpu-w/master/docs/screenshots/cpu.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The temperature of each part of the graphics card</caption>
+      <caption xml:lang="es">La temperatura de cada parte de la placa de video</caption>
+      <image>https://raw.githubusercontent.com/wet333/cosmic-cpu-w/master/docs/screenshots/graphics.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>How far each temperature is from its limit</caption>
+      <caption xml:lang="es">Cuánto le falta a cada temperatura para llegar a su límite</caption>
+      <image>https://raw.githubusercontent.com/wet333/cosmic-cpu-w/master/docs/screenshots/sensors.png</image>
+    </screenshot>
+  </screenshots>
 
   <launchable type="desktop-id">io.github.wet333.CpuW.desktop</launchable>
 

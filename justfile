@@ -35,8 +35,7 @@ lint:
     cargo fmt --all -- --check
     cargo clippy --workspace --all-targets -- -D warnings
     desktop-file-validate packaging/{{app_id}}.desktop
-    # La página del proyecto se agrega cuando el repositorio sea público.
-    appstreamcli validate --no-net --override=url-homepage-missing=info packaging/{{app_id}}.metainfo.xml
+    appstreamcli validate --no-net packaging/{{app_id}}.metainfo.xml
 
 # Compila la app con el perfil PROFILE.
 build:

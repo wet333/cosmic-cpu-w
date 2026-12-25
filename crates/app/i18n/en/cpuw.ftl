@@ -64,6 +64,7 @@ report-file-type = Text
 
 about = About
 about-comments = See what is inside your computer and how it is doing
+about-repository = Source code
 
 preferences = Preferences
 preferences-measuring = Measuring

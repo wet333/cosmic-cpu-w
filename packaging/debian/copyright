@@ -1,5 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: cpu-w
+Source: https://github.com/wet333/cosmic-cpu-w
 Comment: The program is statically linked with many Rust crates, each under its
  own free license, and embeds the Open Sans and Noto Sans Mono fonts that
  libcosmic ships (SIL Open Font License 1.1).
@@ -7,6 +8,13 @@ Comment: The program is statically linked with many Rust crates, each under its
 Files: *
 Copyright: 2026 Agustin Wet
 License: GPL-3
+
+Files: crates/gpu/src/nvapi.rs
+Copyright: 2026 Agustin Wet
+           2023 Ilya Zlobintsev
+License: GPL-3 and Expat
+Comment: The function numbers and structures come from LACT,
+ https://github.com/ilya-zlobintsev/LACT
 
 License: GPL-3
  This program is free software: you can redistribute it and/or modify it
@@ -19,3 +27,22 @@ License: GPL-3
  .
  On Debian systems, the full text of the GNU General Public License version 3
  can be found in /usr/share/common-licenses/GPL-3.
+
+License: Expat
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in all
+ copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.

@@ -2,7 +2,8 @@
 //!
 //! Salen de NVAPI, otra biblioteca del driver. NVIDIA no documenta las llamadas de estos sensores, y
 //! una versión nueva del driver las puede romper. LACT, un programa conocido para placas de video, usa las
-//! mismas, y de ahí salen los números y las estructuras.
+//! mismas, y de ahí salen los números y las estructuras: <https://github.com/ilya-zlobintsev/LACT>,
+//! Copyright (c) 2023 Ilya Zlobintsev, con licencia MIT (`LICENSES/MIT-LACT.txt`).
 //!
 //! Cómo se limita el riesgo:
 //!

@@ -64,6 +64,7 @@ report-file-type = Texto
 
 about = Acerca de
 about-comments = Mira qué hay dentro de tu equipo y cómo está trabajando
+about-repository = Código fuente
 
 preferences = Preferencias
 preferences-measuring = Medición

@@ -3,6 +3,7 @@ Section: utils
 Priority: optional
 Maintainer: Agustin Wet <wet.4gustin@gmail.com>
 Standards-Version: 4.6.2
+Homepage: https://github.com/wet333/cosmic-cpu-w
 
 Package: cpu-w
 Architecture: amd64

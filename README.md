@@ -2,92 +2,65 @@
 
 **English** · [Español](docs/README.es.md)
 
-See what is inside your computer and how it is doing: processor, memory modules, motherboard, graphics card
-and sensors. Made for the **COSMIC** desktop, in one window.
+See what is inside your computer and how it is doing, in one window made for the **COSMIC** desktop.
 
-![Summary](docs/screenshots/summary.png)
+![Summary: an exploded view of the computer, with each part in the color of its temperature](docs/screenshots/summary.png)
 
-| CPU | Memory |
+| CPU | Graphics card |
 |---|---|
-| ![CPU](docs/screenshots/cpu.png) | ![Memory](docs/screenshots/memory.png) |
-| **Graphics card** | **Sensors** |
-| ![Graphics card](docs/screenshots/graphics.png) | ![Sensors](docs/screenshots/sensors.png) |
+| ![CPU](docs/screenshots/cpu.png) | ![Graphics card](docs/screenshots/graphics.png) |
+| **Memory** | **Sensors** |
+| ![Memory](docs/screenshots/memory.png) | ![Sensors](docs/screenshots/sensors.png) |
 
-- **Summary**: a temperature map, which is an exploded view of the computer with each part in the color of its
-  temperature; the usage of each part; and a list of things worth checking, such as memory that runs below its rated
-  speed.
-- **CPU**: a drawing of the chip with the clock and usage of every core, and its model, code name, socket, caches and
-  instructions.
-- **Motherboard**: what is in each place of the board, and its model, chipset, BIOS and graphics card connection.
+## What it shows
+
+- **Summary**: a temperature map of the computer, the usage of each part, and a list of things worth checking, such as
+  memory that runs below its rated speed.
+- **CPU**: clock and usage of every core, model, code name, socket, caches and instructions.
+- **Motherboard**: model, chipset, BIOS and graphics card connection.
 - **Memory**: usage, which slots are taken, and what each module supports (JEDEC, XMP and EXPO).
-- **Graphics card**: the temperature of each part of the card, clocks, power, PCI Express link and Resizable BAR.
-- **Sensors**: value, minimum, maximum and average of everything the system can measure, and how far each temperature
-  is from its limit.
+- **Graphics card**: temperatures, clocks, power, PCI Express link and Resizable BAR.
+- **Sensors**: value, minimum, maximum and average of everything the system can measure, and how far each temperature is
+  from its limit, if the manufacturer publishes one.
 
-It does not need administrator permission. What Linux keeps for the administrator (CPU power and voltage, memory
-timings in use) is shown as such, never as a false zero. The app does not connect to the internet, and the report
-has no serial numbers.
+It does not need administrator permission and does not connect to the internet. What Linux keeps for the administrator,
+such as CPU power, is shown as such, never as a false zero.
 
-> Early version, tested on one computer: Pop!_OS 24.04 with COSMIC 1.12, a Ryzen 5 5600G and an RTX 3090. AMD and
-> Intel graphics cards show basic data for now.
+> Early version, tested on one computer: Pop!_OS 24.04 with COSMIC 1.12, a Ryzen 5 5600G and an RTX 3090. AMD and Intel
+> graphics cards show basic data for now.
+>
+> Each start reads the chip of every memory module. On that computer, dozens of starts in a row left the bus of those
+> chips stuck, and their data could not be read again. The memory itself kept working. To try the app many times, use
+> `just demo`.
 
 ## Install
 
-You need Pop!_OS 24.04 with COSMIC, [Rust](https://rustup.rs), and these packages:
+You need Pop!_OS 24.04 with COSMIC and [Rust](https://rustup.rs). The first build takes a few minutes.
 
 ```bash
-sudo apt install just build-essential pkg-config libxkbcommon-dev
-```
-
-Build the package:
-
-```bash
+sudo apt install git just build-essential pkg-config libxkbcommon-dev
+git clone https://github.com/wet333/cosmic-cpu-w
+cd cosmic-cpu-w
 just deb
-```
-
-And install it:
-
-```bash
 sudo apt install --reinstall ./target/debian/cpu-w_*.deb
 ```
 
 CPU-W is then in the launcher. To remove it: `sudo apt remove cpu-w`.
 
-Without `sudo`, `just install` puts it in `~/.local`, and `just uninstall` removes it. Use one way or the other:
-with both, the launcher opens the copy in `~/.local`. If the terminal does not find `cpu-w` after `just install`, log
-out and back in: the system only adds `~/.local/bin` when the session starts.
+To install it only for your user, without `sudo`, use `just install` instead of the last two commands (`just uninstall`
+removes it). Use one way or the other: with both, the launcher opens the copy of your user.
 
-## With the keyboard
+## Use
 
-| Keys | What they do |
-|---|---|
-| Ctrl+1 to Ctrl+6 | open each page |
-| Page Down, Page Up, Home, End | move the page |
-| Ctrl+C, Ctrl+S | copy or save the report |
-| Ctrl+P | pauses or resumes measuring |
-| Ctrl+R | resets the minimums and maximums |
-| Ctrl+, and F1 | open the preferences and “About” |
+- **Keyboard**: Ctrl+1 to Ctrl+6 open each page, Ctrl+P pauses, Ctrl+R resets the minimums and maximums, and Ctrl+C or
+  Ctrl+S copy or save a report, which has no serial numbers. Clicking a value copies it.
+- **Terminal**: `cpu-w --report` prints everything as text, and `cpu-w --page sensors` opens the window on a page.
+- **Language**: English or Spanish, like the system. It can be changed in File → Preferences.
 
-Clicking a value copies it.
+## Development
 
-## In the terminal
-
-| Command | What it does |
-|---|---|
-| `cpu-w` | opens the window |
-| `cpu-w --page sensors` | opens it on a page: `summary`, `cpu`, `board`, `memory`, `graphics` or `sensors` |
-| `cpu-w --report` | prints everything as text |
-
-## Working on it
-
-| Command | What it does |
-|---|---|
-| `just run` | opens the app without installing it |
-| `just demo` | opens it with the data of the example machine |
-| `just test` | runs the tests |
-| `just lint` | checks format, clippy and the package files |
-
-These documents are in Spanish: [how it is built](docs/ARCHITECTURE.md), and
+`just run` opens the app without installing it, `just demo` opens it with the data of an example computer, and
+`just test` and `just lint` check the code. Two documents in Spanish: [how it is built](docs/ARCHITECTURE.md) and
 [what it has and what is missing](docs/FUNCIONES.md).
 
 ## License
